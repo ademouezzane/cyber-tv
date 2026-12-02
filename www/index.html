@@ -5,15 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Cyber TV</title>
 
-  <!-- خط عربي احترافي -->
+  <!-- خط عربي -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
   <!-- HLS.js المشغل الأصلي -->
   <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
 
@@ -38,7 +36,6 @@
   </script>
 
   <style>
-    /* إخفاء شريط التمرير الأبيض نهائياً على الكمبيوتر والأندرويد */
     *, *::before, *::after {
       -webkit-tap-highlight-color: transparent;
       user-select: none;
@@ -50,7 +47,6 @@
       display: none !important;
       width: 0 !important;
       height: 0 !important;
-      background: transparent !important;
     }
 
     html, body {
@@ -63,7 +59,14 @@
       font-family: 'IBM Plex Sans Arabic', sans-serif;
     }
 
-    /* تأثير ضغط iOS ناعم */
+    /* هوامش الأمان لشاشات الأندرويد والنوتش */
+    .safe-top {
+      padding-top: max(env(safe-area-inset-top), 28px);
+    }
+    .safe-bottom {
+      padding-bottom: max(env(safe-area-inset-bottom), 10px);
+    }
+
     .ios-press {
       transition: transform 0.15s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.15s ease;
     }
@@ -72,19 +75,17 @@
       opacity: 0.85;
     }
 
-    /* بلور زجاجي متوافق مع الوضع المظلم والمشرق */
     .dark .ios-glass {
-      background: rgba(9, 9, 13, 0.86);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
+      background: rgba(9, 9, 13, 0.9);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
     }
     html:not(.dark) .ios-glass {
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
     }
 
-    /* حركات RGB متوهجة */
     @keyframes rgb-flow {
       0% { background-position: 0% 50%; }
       50% { background-position: 100% 50%; }
@@ -136,7 +137,6 @@
     }
     .live-dot { animation: pulse-live 1.3s infinite; }
 
-    /* حركات القوائم المنبثقة والمشغل */
     #player-screen {
       transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
     }
@@ -163,22 +163,18 @@
 </head>
 <body class="bg-slate-100 dark:bg-cyberBlack text-slate-900 dark:text-white transition-colors duration-300">
 
-  <!-- حاوية التطبيق الرئيسية: متوافقة 100% مع كل مقاسات شاشات الأندرويد -->
   <div class="w-full h-full flex flex-col relative overflow-hidden bg-slate-50 dark:bg-cyberBlack">
 
-    <!-- توهج علوي خفيف -->
     <div class="pointer-events-none absolute top-0 inset-x-0 h-64 bg-gradient-to-b from-cyberRed/10 via-purple-900/5 to-transparent z-0"></div>
 
-    <!-- ================= 1. الهيدر العلوي الثابت (لا يتحرك أبداً) ================= -->
-    <header class="shrink-0 z-30 ios-glass border-b border-slate-200/80 dark:border-white/10 px-4 py-3 flex items-center justify-between">
+    <!-- ================= 1. الهيدر العلوي الثابت مع هامش الأمان ================= -->
+    <header class="shrink-0 z-30 ios-glass safe-top border-b border-slate-200/80 dark:border-white/10 px-4 pb-3 flex items-center justify-between">
       <div class="flex items-center gap-2.5">
-        <!-- زر القائمة الجانبية -->
         <button onclick="openDrawer()" aria-label="القائمة الجانبية"
           class="ios-press w-10 h-10 rounded-2xl bg-white dark:bg-cyberSolid border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-800 dark:text-white shadow-sm">
-          <i data-lucide="menu" class="w-5 h-5"></i>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
 
-        <!-- شعار Cyber TV -->
         <div class="flex items-center gap-2.5">
           <div class="rgb-frame-card !rounded-2xl shadow-md shadow-cyberRed/20">
             <img src="https://i.postimg.cc/zDbjPn40/file-00000000f94c82109bc2a9f6bed4e4b3.png"
@@ -186,9 +182,7 @@
                  class="w-9 h-9 rounded-[15px] object-cover bg-black" />
           </div>
           <div>
-            <h1 class="text-sm font-bold tracking-wide text-slate-900 dark:text-white">
-              Cyber TV
-            </h1>
+            <h1 class="text-sm font-bold tracking-wide text-slate-900 dark:text-white">Cyber TV</h1>
             <p id="header-status" class="text-[10px] text-slate-500 dark:text-zinc-400 flex items-center gap-1">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 live-dot"></span>
               <span>متصل • بث مباشر</span>
@@ -197,20 +191,19 @@
         </div>
       </div>
 
-      <!-- أزرار سريعة في الهيدر -->
       <div class="flex items-center gap-2">
         <button onclick="toggleTheme()" title="تبديل المظهر"
-          class="ios-press w-9 h-9 rounded-2xl bg-white dark:bg-cyberSolid border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-700 dark:text-zinc-200 shadow-sm">
-          <i id="header-theme-icon" data-lucide="sun" class="w-4 h-4 text-amber-500"></i>
+          class="ios-press w-9 h-9 rounded-2xl bg-white dark:bg-cyberSolid border border-slate-200 dark:border-white/10 flex items-center justify-center text-amber-500 shadow-sm">
+          <svg id="header-theme-svg" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
         </button>
         <button id="refresh-btn" onclick="refreshAllData()" title="تحديث"
           class="ios-press w-9 h-9 rounded-2xl bg-white dark:bg-cyberSolid border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-700 dark:text-zinc-200 shadow-sm">
-          <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8m0 0V3m0 5h5m-5 4a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16m0 0h-5m5 0v5"/></svg>
         </button>
       </div>
     </header>
 
-    <!-- ================= 2. منطقة المحتوى المتغيرة (الوحيدة القابلة للتمرير) ================= -->
+    <!-- ================= 2. منطقة المحتوى المتغيرة ================= -->
     <div id="scroll-container" class="flex-1 overflow-y-auto no-scrollbar relative z-10 pb-6">
 
       <!-- ============ تبويب: الرئيسية ============ -->
@@ -228,7 +221,6 @@
             </div>
 
             <div class="flex items-center justify-between gap-2 py-1">
-              <!-- الفريق الأول -->
               <div class="flex flex-col items-center text-center w-1/3">
                 <div class="w-11 h-11 rounded-2xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 flex items-center justify-center p-2 mb-1.5">
                   <img id="hero-home-logo" src="https://a.espncdn.com/i/teamlogos/soccer/500/86.png" onerror="this.src='https://cdn-icons-png.flaticon.com/512/53/53283.png'" class="w-7 h-7 object-contain" alt="Home" />
@@ -236,7 +228,6 @@
                 <span id="hero-home-name" class="text-xs font-bold line-clamp-1">ريال مدريد</span>
               </div>
 
-              <!-- النتيجة والوقت -->
               <div class="flex flex-col items-center justify-center w-1/3">
                 <div class="px-3.5 py-1.5 rounded-2xl bg-slate-900 dark:bg-black border border-slate-700 dark:border-white/10">
                   <span id="hero-score" class="text-base font-extrabold tracking-wider text-white">2 - 1</span>
@@ -244,7 +235,6 @@
                 <span id="hero-minute" class="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 mt-1.5">مباشر • 72'</span>
               </div>
 
-              <!-- الفريق الثاني -->
               <div class="flex flex-col items-center text-center w-1/3">
                 <div class="w-11 h-11 rounded-2xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 flex items-center justify-center p-2 mb-1.5">
                   <img id="hero-away-logo" src="https://a.espncdn.com/i/teamlogos/soccer/500/83.png" onerror="this.src='https://cdn-icons-png.flaticon.com/512/53/53283.png'" class="w-7 h-7 object-contain" alt="Away" />
@@ -255,7 +245,7 @@
 
             <button onclick="watchFeaturedMatch()"
               class="ios-press mt-3 w-full py-2.5 rounded-2xl rgb-pill-active text-white text-xs font-bold flex items-center justify-center gap-2">
-              <i data-lucide="play" class="w-4 h-4 fill-white"></i>
+              <svg class="w-4 h-4 fill-white" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
               <span>مشاهدة المباراة مباشرة</span>
             </button>
           </div>
@@ -264,17 +254,17 @@
         <!-- 2. شريط البحث الفوري -->
         <div class="rgb-frame-card !rounded-2xl">
           <div class="relative bg-white dark:bg-cyberSolid rounded-[15px]">
-            <i data-lucide="search" class="w-4 h-4 text-slate-400 dark:text-zinc-400 absolute right-3.5 top-1/2 -translate-y-1/2"></i>
+            <svg class="w-4 h-4 text-slate-400 dark:text-zinc-400 absolute right-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
             <input id="search-input" oninput="handleSearch()" type="text"
               placeholder="ابحث عن أي قناة عربية (beIN، سبيستون، الجزيرة، MBC...)"
               class="w-full bg-transparent text-xs rounded-[15px] py-3 pr-10 pl-9 outline-none placeholder:text-slate-400 dark:placeholder:text-zinc-500" />
             <button id="clear-search" onclick="resetFilters()" class="hidden absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-cyberRed">
-              <i data-lucide="x-circle" class="w-4 h-4"></i>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6m0-6 6 6"/></svg>
             </button>
           </div>
         </div>
 
-        <!-- 3. قسم: أشهر القنوات (2 أخبار • 2 رياضة • 2 كرتون • 2 أكشن) -->
+        <!-- 3. قسم: أشهر القنوات -->
         <div id="popular-section" class="space-y-2.5">
           <div class="flex items-center justify-between px-1">
             <h2 class="text-sm font-bold flex items-center gap-1.5">
@@ -287,42 +277,40 @@
           <div id="popular-channels-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
         </div>
 
-        <!-- 4. زرا: اختر الصنف و اختر البلد (تحت أشهر القنوات مباشرة) -->
+        <!-- 4. زرا: اختر الصنف و اختر البلد -->
         <div class="grid grid-cols-2 gap-3 pt-1">
-          <!-- زر اختر الصنف -->
           <button onclick="openPickerModal('category')" class="ios-press rgb-frame-card !rounded-2xl text-right">
             <div class="bg-white dark:bg-cyberSolid rounded-[15px] p-3.5 flex items-center justify-between">
               <div class="flex items-center gap-2.5 min-w-0">
-                <div class="w-9 h-9 rounded-xl bg-cyberRed/15 border border-cyberRed/30 flex items-center justify-center shrink-0">
-                  <i data-lucide="layout-grid" class="w-4 h-4 text-cyberRed"></i>
+                <div class="w-9 h-9 rounded-xl bg-cyberRed/15 border border-cyberRed/30 flex items-center justify-center shrink-0 text-cyberRed">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
                 </div>
                 <div class="min-w-0">
                   <span class="block text-xs font-bold truncate">اختر الصنف</span>
                   <span id="selected-cat-sub" class="block text-[10px] text-slate-500 dark:text-zinc-400 truncate">رياضة، كرتون، أفلام...</span>
                 </div>
               </div>
-              <i data-lucide="chevron-left" class="w-4 h-4 text-slate-400 shrink-0"></i>
+              <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
             </div>
           </button>
 
-          <!-- زر اختر البلد -->
           <button onclick="openPickerModal('country')" class="ios-press rgb-frame-card !rounded-2xl text-right">
             <div class="bg-white dark:bg-cyberSolid rounded-[15px] p-3.5 flex items-center justify-between">
               <div class="flex items-center gap-2.5 min-w-0">
-                <div class="w-9 h-9 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center shrink-0">
-                  <i data-lucide="globe" class="w-4 h-4 text-cyan-500"></i>
+                <div class="w-9 h-9 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center shrink-0 text-cyan-500">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></svg>
                 </div>
                 <div class="min-w-0">
                   <span class="block text-xs font-bold truncate">اختر البلد</span>
                   <span id="selected-country-sub" class="block text-[10px] text-slate-500 dark:text-zinc-400 truncate">كل الدول العربية</span>
                 </div>
               </div>
-              <i data-lucide="chevron-left" class="w-4 h-4 text-slate-400 shrink-0"></i>
+              <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
             </div>
           </button>
         </div>
 
-        <!-- 5. نتائج الفلترة حسب الصنف أو البلد أو البحث (تظهر عند الاختيار) -->
+        <!-- 5. نتائج الفلترة -->
         <div id="filtered-results-section" class="hidden space-y-2.5 pt-1">
           <div class="flex items-center justify-between bg-white dark:bg-cyberSolid border border-slate-200 dark:border-white/10 rounded-2xl px-3.5 py-2.5">
             <div class="flex items-center gap-2">
@@ -330,7 +318,6 @@
               <span id="filtered-count" class="text-[10px] bg-cyberRed/15 text-cyberRed px-2 py-0.5 rounded-full font-bold">0</span>
             </div>
             <button onclick="resetFilters()" class="ios-press text-[11px] font-bold text-slate-600 dark:text-zinc-300 flex items-center gap-1 bg-slate-100 dark:bg-white/10 px-2.5 py-1 rounded-xl">
-              <i data-lucide="rotate-ccw" class="w-3 h-3"></i>
               <span>رجوع</span>
             </button>
           </div>
@@ -368,16 +355,15 @@
         <div id="favorites-list-container" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
       </section>
 
-      <!-- ============ تبويب: السجل (بدل الإعدادات في الأسفل) ============ -->
+      <!-- ============ تبويب: السجل ============ -->
       <section id="view-history" class="hidden px-4 pt-4 space-y-3.5 max-w-2xl mx-auto">
         <div class="flex items-center justify-between px-1">
           <div>
             <h2 class="text-base font-bold">سجل المشاهدة</h2>
             <p class="text-[10px] text-slate-500 dark:text-zinc-400">آخر القنوات التي قمت بتشغيلها</p>
           </div>
-          <button onclick="clearWatchHistory()" class="ios-press px-3 py-1.5 rounded-xl bg-red-500/10 border border-red-500/20 text-cyberRed text-[11px] font-bold flex items-center gap-1">
-            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-            <span>مسح السجل</span>
+          <button onclick="clearWatchHistory()" class="ios-press px-3 py-1.5 rounded-xl bg-red-500/10 border border-red-500/20 text-cyberRed text-[11px] font-bold">
+            مسح السجل
           </button>
         </div>
         <div id="history-list-container" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
@@ -385,13 +371,13 @@
 
     </div>
 
-    <!-- ================= شريط المشغل المصغر العائم (فوق شريط التنقل الثابت) ================= -->
+    <!-- ================= شريط المشغل المصغر العائم ================= -->
     <div id="mini-player-bar" class="hidden shrink-0 z-30 px-3 pb-2 bg-transparent">
       <div class="rgb-frame-card !rounded-2xl shadow-xl max-w-2xl mx-auto">
         <div class="bg-white dark:bg-[#121218] rounded-[17px] px-3 py-2 flex items-center justify-between gap-2">
           <div onclick="maximizePlayer()" class="flex items-center gap-2.5 min-w-0 flex-1 cursor-pointer">
-            <div class="w-9 h-9 rounded-xl bg-cyberRed/15 border border-cyberRed/30 flex items-center justify-center shrink-0">
-              <i data-lucide="tv" class="w-4 h-4 text-cyberRed"></i>
+            <div class="w-9 h-9 rounded-xl bg-cyberRed/15 border border-cyberRed/30 flex items-center justify-center shrink-0 text-cyberRed">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect width="20" height="15" x="2" y="7" rx="2"/><polyline points="17 2 12 7 7 2"/></svg>
             </div>
             <div class="min-w-0">
               <p id="mini-ch-name" class="text-xs font-bold truncate">اسم القناة</p>
@@ -402,16 +388,4 @@
             </div>
           </div>
           <button onclick="closePlayerCompletely()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-white/5 flex items-center justify-center text-slate-500 dark:text-zinc-400 hover:text-cyberRed">
-            <i data-lucide="x" class="w-4 h-4"></i>
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <!-- ================= 3. شريط التنقل السفلي الثابت (لا يتحرك أبداً) ================= -->
-    <nav class="shrink-0 z-30 ios-glass rgb-line-top border-t border-slate-200 dark:border-white/10 px-4 py-2.5 flex justify-around items-center">
-      <button onclick="switchTab('home', this)" class="nav-btn active flex flex-col items-center gap-1 text-cyberRed">
-        <i data-lucide="tv-2" class="w-5 h-5"></i>
-        <span class="text-[10px] font-bold">الرئيسية</span>
-      </button>
-      <button onclick="switchTab('matches', this)" class="nav-btn flex flex-col items-center gap-1
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox=
