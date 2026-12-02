@@ -5,14 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Cyber TV</title>
 
-  <!-- خط عربي -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@500;600;700&display=swap" rel="stylesheet">
 
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- HLS.js المشغل الأصلي -->
   <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
 
   <script>
@@ -29,6 +26,8 @@
             cyberCard: '#16161D',
             cyberRed: '#FF1E42',
             cyberRedDark: '#B80D29',
+            cyberGold: '#D97706',
+            cyberGoldLight: '#F59E0B',
           }
         }
       }
@@ -59,7 +58,6 @@
       font-family: 'IBM Plex Sans Arabic', sans-serif;
     }
 
-    /* هوامش الأمان لشاشات الأندرويد والنوتش */
     .safe-top {
       padding-top: max(env(safe-area-inset-top), 28px);
     }
@@ -76,12 +74,12 @@
     }
 
     .dark .ios-glass {
-      background: rgba(9, 9, 13, 0.9);
+      background: rgba(9, 9, 13, 0.92);
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
     }
     html:not(.dark) .ios-glass {
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
     }
@@ -109,6 +107,15 @@
       background: linear-gradient(135deg, rgba(255, 30, 66, 0.75), rgba(121, 40, 202, 0.45), rgba(0, 210, 255, 0.65));
       background-size: 250% 250%;
       animation: rgb-flow 7s ease infinite;
+    }
+
+    .rgb-frame-gold {
+      position: relative;
+      border-radius: 18px;
+      padding: 1.2px;
+      background: linear-gradient(135deg, #d97706, #f59e0b, #b45309, #fbbf24);
+      background-size: 250% 250%;
+      animation: rgb-flow 6s ease infinite;
     }
 
     .rgb-pill-active {
@@ -167,34 +174,43 @@
 
     <div class="pointer-events-none absolute top-0 inset-x-0 h-64 bg-gradient-to-b from-cyberRed/10 via-purple-900/5 to-transparent z-0"></div>
 
-    <!-- ================= 1. الهيدر العلوي الثابت مع هامش الأمان ================= -->
-    <header class="shrink-0 z-30 ios-glass safe-top border-b border-slate-200/80 dark:border-white/10 px-4 pb-3 flex items-center justify-between">
-      <div class="flex items-center gap-2.5">
+    <!-- ================= 1. الهيدر العلوي الثابت مع زر الرجوع ================= -->
+    <header class="shrink-0 z-30 ios-glass safe-top border-b border-slate-200/80 dark:border-white/10 px-3.5 pb-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <!-- زر القائمة الجانبية -->
         <button onclick="openDrawer()" aria-label="القائمة الجانبية"
-          class="ios-press w-10 h-10 rounded-2xl bg-white dark:bg-cyberSolid border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-800 dark:text-white shadow-sm">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          class="ios-press w-9 h-9 rounded-2xl bg-white dark:bg-cyberSolid border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-800 dark:text-white shadow-sm shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
 
-        <div class="flex items-center gap-2.5">
-          <div class="rgb-frame-card !rounded-2xl shadow-md shadow-cyberRed/20">
+        <!-- زر الرجوع العلوي الدائم -->
+        <button id="top-back-btn" onclick="goBackAction()" aria-label="رجوع"
+          class="ios-press px-2.5 h-9 rounded-2xl bg-amber-500/15 border border-amber-500/40 flex items-center gap-1 text-amber-600 dark:text-amber-400 text-xs font-extrabold shadow-sm shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          <span>رجوع</span>
+        </button>
+
+        <!-- الشعار والعنوان -->
+        <div onclick="goHomeReset()" class="flex items-center gap-2 min-w-0 cursor-pointer">
+          <div class="rgb-frame-card !rounded-2xl shadow-md shadow-cyberRed/20 shrink-0">
             <img src="https://i.postimg.cc/zDbjPn40/file-00000000f94c82109bc2a9f6bed4e4b3.png"
                  alt="Cyber TV"
-                 class="w-9 h-9 rounded-[15px] object-cover bg-black" />
+                 class="w-8 h-8 rounded-[15px] object-cover bg-black" />
           </div>
-          <div>
-            <h1 class="text-sm font-bold tracking-wide text-slate-900 dark:text-white">Cyber TV</h1>
-            <p id="header-status" class="text-[10px] text-slate-500 dark:text-zinc-400 flex items-center gap-1">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 live-dot"></span>
-              <span>متصل • بث مباشر</span>
+          <div class="truncate">
+            <h1 class="text-sm font-extrabold tracking-wide text-slate-900 dark:text-white truncate">Cyber TV</h1>
+            <p id="header-status" class="text-[10px] text-slate-500 dark:text-zinc-400 flex items-center gap-1 truncate">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 live-dot shrink-0"></span>
+              <span>متصل • ExoPlayer</span>
             </p>
           </div>
         </div>
       </div>
 
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-1.5 shrink-0">
         <button onclick="toggleTheme()" title="تبديل المظهر"
           class="ios-press w-9 h-9 rounded-2xl bg-white dark:bg-cyberSolid border border-slate-200 dark:border-white/10 flex items-center justify-center text-amber-500 shadow-sm">
-          <svg id="header-theme-svg" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
         </button>
         <button id="refresh-btn" onclick="refreshAllData()" title="تحديث"
           class="ios-press w-9 h-9 rounded-2xl bg-white dark:bg-cyberSolid border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-700 dark:text-zinc-200 shadow-sm">
@@ -209,7 +225,7 @@
       <!-- ============ تبويب: الرئيسية ============ -->
       <main id="view-home" class="px-4 pt-3.5 space-y-4 max-w-2xl mx-auto">
 
-        <!-- 1. بطاقة المباراة الحالية والنتيجة الحية -->
+        <!-- 1. بطاقة المباراة الحالية -->
         <div class="rgb-frame-hero">
           <div class="bg-white dark:bg-gradient-to-br dark:from-[#13131A] dark:via-[#0B0B0F] dark:to-[#180A11] rounded-[22.5px] p-4 shadow-sm">
             <div class="flex items-center justify-between mb-2.5">
@@ -256,7 +272,7 @@
           <div class="relative bg-white dark:bg-cyberSolid rounded-[15px]">
             <svg class="w-4 h-4 text-slate-400 dark:text-zinc-400 absolute right-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
             <input id="search-input" oninput="handleSearch()" type="text"
-              placeholder="ابحث عن أي قناة عربية (beIN، سبيستون، الجزيرة، MBC...)"
+              placeholder="ابحث عن أي قناة عربية (الجزيرة، دبي، سبيستون، beIN...)"
               class="w-full bg-transparent text-xs rounded-[15px] py-3 pr-10 pl-9 outline-none placeholder:text-slate-400 dark:placeholder:text-zinc-500" />
             <button id="clear-search" onclick="resetFilters()" class="hidden absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-cyberRed">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6m0-6 6 6"/></svg>
@@ -264,60 +280,139 @@
           </div>
         </div>
 
-        <!-- 3. قسم: أشهر القنوات -->
-        <div id="popular-section" class="space-y-2.5">
-          <div class="flex items-center justify-between px-1">
-            <h2 class="text-sm font-bold flex items-center gap-1.5">
-              <span class="w-2 h-2 rounded-full bg-cyberRed"></span>
-              <span>أشهر القنوات</span>
-            </h2>
-            <span class="text-[10px] text-slate-500 dark:text-zinc-400 font-semibold">أخبار • رياضة • كرتون • أكشن</span>
+        <!-- 3. قسم: اختر الصنف (الأصناف بالترتيب المطلوب + البلدان كقوائم قابلة للضغط مباشرة) -->
+        <div id="browse-hub-section" class="space-y-4">
+
+          <!-- عنوان القسم باللون الأصفر الغامق والخط العريض -->
+          <div class="rgb-frame-gold">
+            <div class="bg-white dark:bg-[#111116] rounded-[16.8px] p-3.5 flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/40 flex items-center justify-center text-amber-500 shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                    <rect width="7" height="7" x="3" y="3" rx="1.5"/>
+                    <rect width="7" height="7" x="14" y="3" rx="1.5"/>
+                    <rect width="7" height="7" x="14" y="14" rx="1.5"/>
+                    <rect width="7" height="7" x="3" y="14" rx="1.5"/>
+                  </svg>
+                </div>
+                <div>
+                  <h2 class="text-base font-extrabold tracking-wide text-[#D97706] dark:text-[#F59E0B]">اختر الصنف</h2>
+                  <p class="text-[11px] font-bold text-amber-700/80 dark:text-amber-300/80">اضغط على أي صنف أو دولة لعرض القنوات</p>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-xl bg-amber-500/15 border border-amber-500/30 text-[#D97706] dark:text-[#F59E0B] text-[10px] font-extrabold">
+                قوائم مباشرة
+              </span>
+            </div>
           </div>
 
-          <div id="popular-channels-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
-        </div>
-
-        <!-- 4. زرا: اختر الصنف و اختر البلد -->
-        <div class="grid grid-cols-2 gap-3 pt-1">
-          <button onclick="openPickerModal('category')" class="ios-press rgb-frame-card !rounded-2xl text-right">
-            <div class="bg-white dark:bg-cyberSolid rounded-[15px] p-3.5 flex items-center justify-between">
-              <div class="flex items-center gap-2.5 min-w-0">
-                <div class="w-9 h-9 rounded-xl bg-cyberRed/15 border border-cyberRed/30 flex items-center justify-center shrink-0 text-cyberRed">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+          <!-- قائمة الأصناف بالترتيب: 1. قنوات رياضية • 2. الكرتون • 3. أكشن • 4. الدين -->
+          <div class="grid grid-cols-2 gap-2.5">
+            <!-- 1. قنوات رياضية -->
+            <button onclick="applyCategoryFilter('sports', 'قنوات رياضية')"
+              class="ios-press rgb-frame-gold text-right">
+              <div class="bg-white dark:bg-cyberSolid rounded-[16.8px] p-3.5 flex items-center gap-3 h-full">
+                <div class="w-10 h-10 rounded-2xl bg-amber-500/15 border border-amber-500/40 flex items-center justify-center text-[#D97706] dark:text-[#F59E0B] shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6m12 5h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16m-10-7.34V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22m10 0c0-1.76-.85-3.25-2.03-3.79A1.07 1.07 0 0 1 14 17v-2.34M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+                  </svg>
                 </div>
                 <div class="min-w-0">
-                  <span class="block text-xs font-bold truncate">اختر الصنف</span>
-                  <span id="selected-cat-sub" class="block text-[10px] text-slate-500 dark:text-zinc-400 truncate">رياضة، كرتون، أفلام...</span>
+                  <span class="block text-sm font-extrabold text-[#D97706] dark:text-[#F59E0B] truncate">قنوات رياضية</span>
+                  <span class="block text-[10px] font-bold text-slate-500 dark:text-zinc-400 truncate">مباريات وبطولات</span>
                 </div>
               </div>
-              <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
-            </div>
-          </button>
+            </button>
 
-          <button onclick="openPickerModal('country')" class="ios-press rgb-frame-card !rounded-2xl text-right">
-            <div class="bg-white dark:bg-cyberSolid rounded-[15px] p-3.5 flex items-center justify-between">
-              <div class="flex items-center gap-2.5 min-w-0">
-                <div class="w-9 h-9 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center shrink-0 text-cyan-500">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></svg>
+            <!-- 2. الكرتون -->
+            <button onclick="applyCategoryFilter('kids', 'الكرتون')"
+              class="ios-press rgb-frame-gold text-right">
+              <div class="bg-white dark:bg-cyberSolid rounded-[16.8px] p-3.5 flex items-center gap-3 h-full">
+                <div class="w-10 h-10 rounded-2xl bg-amber-500/15 border border-amber-500/40 flex items-center justify-center text-[#D97706] dark:text-[#F59E0B] shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.9 5.8h6.1l-4.9 3.6 1.9 5.8-5-3.6-5 3.6 1.9-5.8-4.9-3.6h6.1L12 3z"/>
+                  </svg>
                 </div>
                 <div class="min-w-0">
-                  <span class="block text-xs font-bold truncate">اختر البلد</span>
-                  <span id="selected-country-sub" class="block text-[10px] text-slate-500 dark:text-zinc-400 truncate">كل الدول العربية</span>
+                  <span class="block text-sm font-extrabold text-[#D97706] dark:text-[#F59E0B] truncate">الكرتون</span>
+                  <span class="block text-[10px] font-bold text-slate-500 dark:text-zinc-400 truncate">سبيستون وأطفال</span>
                 </div>
               </div>
-              <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+
+            <!-- 3. أكشن -->
+            <button onclick="applyCategoryFilter('movies', 'أكشن')"
+              class="ios-press rgb-frame-gold text-right">
+              <div class="bg-white dark:bg-cyberSolid rounded-[16.8px] p-3.5 flex items-center gap-3 h-full">
+                <div class="w-10 h-10 rounded-2xl bg-amber-500/15 border border-amber-500/40 flex items-center justify-center text-[#D97706] dark:text-[#F59E0B] shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <rect width="18" height="18" x="3" y="3" rx="2"/>
+                    <path d="M7 3v18M17 3v18M3 7.5h4M3 12h18M3 16.5h4M17 7.5h4M17 16.5h4"/>
+                  </svg>
+                </div>
+                <div class="min-w-0">
+                  <span class="block text-sm font-extrabold text-[#D97706] dark:text-[#F59E0B] truncate">أكشن</span>
+                  <span class="block text-[10px] font-bold text-slate-500 dark:text-zinc-400 truncate">أفلام وإثارة</span>
+                </div>
+              </div>
+            </button>
+
+            <!-- 4. الدين -->
+            <button onclick="applyCategoryFilter('docs', 'الدين')"
+              class="ios-press rgb-frame-gold text-right">
+              <div class="bg-white dark:bg-cyberSolid rounded-[16.8px] p-3.5 flex items-center gap-3 h-full">
+                <div class="w-10 h-10 rounded-2xl bg-amber-500/15 border border-amber-500/40 flex items-center justify-center text-[#D97706] dark:text-[#F59E0B] shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                  </svg>
+                </div>
+                <div class="min-w-0">
+                  <span class="block text-sm font-extrabold text-[#D97706] dark:text-[#F59E0B] truncate">الدين</span>
+                  <span class="block text-[10px] font-bold text-slate-500 dark:text-zinc-400 truncate">قرآن وبرامج دينية</span>
+                </div>
+              </div>
+            </button>
+          </div>
+
+          <!-- 5. قائمة البلدان العربية القابلة للضغط مباشرة -->
+          <div class="space-y-2.5 pt-1">
+            <div class="flex items-center justify-between px-1">
+              <div class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-[#D97706] dark:text-[#F59E0B]" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="10"/>
+                  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/>
+                </svg>
+                <h3 class="text-sm font-extrabold text-[#D97706] dark:text-[#F59E0B]">البلدان العربية</h3>
+              </div>
+              <span class="text-[10px] font-bold text-slate-500 dark:text-zinc-400">اضغط على الدولة</span>
             </div>
-          </button>
+
+            <div id="countries-direct-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+          </div>
+
+          <!-- قسم القنوات السريعة الشغالة -->
+          <div class="space-y-2.5 pt-1">
+            <div class="flex items-center justify-between px-1">
+              <h3 class="text-sm font-extrabold flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 live-dot"></span>
+                <span>بث مباشر سريع</span>
+              </h3>
+              <span class="text-[10px] text-emerald-500 font-bold">ExoPlayer جاهز ⚡</span>
+            </div>
+
+            <div id="popular-channels-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+          </div>
+
         </div>
 
-        <!-- 5. نتائج الفلترة -->
+        <!-- 4. نتائج الفلترة (تظهر عند الضغط على صنف أو بلد أو البحث) -->
         <div id="filtered-results-section" class="hidden space-y-2.5 pt-1">
-          <div class="flex items-center justify-between bg-white dark:bg-cyberSolid border border-slate-200 dark:border-white/10 rounded-2xl px-3.5 py-2.5">
+          <div class="flex items-center justify-between bg-white dark:bg-cyberSolid border border-amber-500/40 rounded-2xl px-3.5 py-2.5">
             <div class="flex items-center gap-2">
-              <span id="filtered-title" class="text-xs font-bold text-cyberRed">نتائج التصنيف</span>
-              <span id="filtered-count" class="text-[10px] bg-cyberRed/15 text-cyberRed px-2 py-0.5 rounded-full font-bold">0</span>
+              <span id="filtered-title" class="text-xs font-extrabold text-[#D97706] dark:text-[#F59E0B]">نتائج التصنيف</span>
+              <span id="filtered-count" class="text-[10px] bg-amber-500/15 text-[#D97706] dark:text-[#F59E0B] px-2 py-0.5 rounded-full font-extrabold">0</span>
             </div>
-            <button onclick="resetFilters()" class="ios-press text-[11px] font-bold text-slate-600 dark:text-zinc-300 flex items-center gap-1 bg-slate-100 dark:bg-white/10 px-2.5 py-1 rounded-xl">
+            <button onclick="resetFilters()" class="ios-press text-[11px] font-extrabold text-white bg-cyberRed px-3 py-1 rounded-xl flex items-center gap-1">
               <span>رجوع</span>
             </button>
           </div>
@@ -325,7 +420,7 @@
           <div id="filtered-channels-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
 
           <button id="load-more-btn" onclick="loadMoreFiltered()"
-            class="hidden ios-press w-full py-3 rounded-2xl bg-white dark:bg-cyberSolid border border-cyberRed/40 text-xs font-bold">
+            class="hidden ios-press w-full py-3 rounded-2xl bg-white dark:bg-cyberSolid border border-amber-500/50 text-xs font-extrabold text-[#D97706] dark:text-[#F59E0B]">
             عرض المزيد من القنوات...
           </button>
         </div>
@@ -394,7 +489,7 @@
       </div>
     </div>
 
-    <!-- ================= 3. شريط التنقل السفلي الثابت (4 تبويبات واضحة) ================= -->
+    <!-- ================= 3. شريط التنقل السفلي الثابت ================= -->
     <nav class="shrink-0 z-30 ios-glass rgb-line-top safe-bottom border-t border-slate-200 dark:border-white/10 px-2 pt-2.5 flex justify-around items-center">
       <button onclick="switchTab('home', this)" class="nav-btn active flex-1 flex flex-col items-center gap-1 text-cyberRed">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect width="20" height="15" x="2" y="7" rx="2"/><polyline points="17 2 12 7 7 2"/></svg>
@@ -414,7 +509,7 @@
       </button>
     </nav>
 
-    <!-- ================= 4. القائمة الجانبية الاحترافية ================= -->
+    <!-- ================= 4. القائمة الجانبية ================= -->
     <div id="side-drawer" class="closed fixed inset-0 z-50 bg-black/75 flex justify-start" onclick="closeDrawerOnBackdrop(event)">
       <div id="side-drawer-panel" class="w-[82%] max-w-[330px] h-full safe-top safe-bottom bg-white dark:bg-[#0C0C10] border-l border-slate-200 dark:border-white/10 flex flex-col overflow-y-auto no-scrollbar px-4 shadow-2xl">
         
@@ -425,7 +520,7 @@
             </div>
             <div>
               <h2 class="text-base font-bold">Cyber TV</h2>
-              <span id="drawer-channels-badge" class="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold">+1000 قناة عربية مجانية</span>
+              <span id="drawer-channels-badge" class="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold">مشغل ExoPlayer مدمج</span>
             </div>
           </div>
           <button onclick="closeDrawer()" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-white/5 flex items-center justify-center">
@@ -434,7 +529,6 @@
         </div>
 
         <div class="py-4 space-y-4 flex-1">
-          <!-- المظهر -->
           <div class="space-y-1.5">
             <span class="text-[10px] font-bold text-slate-400 dark:text-zinc-500 px-1">المظهر والواجهة</span>
             <div class="bg-slate-100 dark:bg-cyberSolid border border-slate-200 dark:border-white/10 rounded-2xl p-3 flex items-center justify-between">
@@ -448,7 +542,6 @@
             </div>
           </div>
 
-          <!-- الإعدادات -->
           <div class="space-y-1.5">
             <span class="text-[10px] font-bold text-slate-400 dark:text-zinc-500 px-1">الإعدادات</span>
             <div class="bg-slate-100 dark:bg-cyberSolid border border-slate-200 dark:border-white/10 rounded-2xl p-3 space-y-3">
@@ -478,17 +571,16 @@
             </div>
           </div>
 
-          <!-- أدوات واختصارات -->
           <div class="space-y-1.5">
             <span class="text-[10px] font-bold text-slate-400 dark:text-zinc-500 px-1">أدوات واختصارات</span>
             <div class="space-y-2">
-              <button onclick="closeDrawer(); openBeinQuick();" class="ios-press w-full bg-slate-100 dark:bg-cyberSolid border border-slate-200 dark:border-white/10 rounded-2xl p-3 flex items-center justify-between">
-                <span class="text-xs font-bold">🏆 باقة beIN SPORTS المباشرة</span>
+              <button onclick="closeDrawer(); applyCategoryFilter('sports', 'قنوات رياضية');" class="ios-press w-full bg-slate-100 dark:bg-cyberSolid border border-slate-200 dark:border-white/10 rounded-2xl p-3 flex items-center justify-between">
+                <span class="text-xs font-bold">🏆 القنوات الرياضية</span>
                 <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
               </button>
 
               <button onclick="openCustomModal()" class="ios-press w-full bg-slate-100 dark:bg-cyberSolid border border-slate-200 dark:border-white/10 rounded-2xl p-3 flex items-center justify-between">
-                <span class="text-xs font-bold">➕ إضافة رابط قناة M3U8 خاصة</span>
+                <span class="text-xs font-bold">➕ إضافة رابط قناة M3U8 / IPTV</span>
                 <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
               </button>
 
@@ -496,54 +588,36 @@
                 <span class="text-xs font-bold">⚡ فحص سرعة السيرفرات</span>
                 <span id="ping-result" class="text-[10px] font-bold text-emerald-500">جاهز</span>
               </button>
-
-              <button onclick="shareApp()" class="ios-press w-full bg-slate-100 dark:bg-cyberSolid border border-slate-200 dark:border-white/10 rounded-2xl p-3 flex items-center justify-between">
-                <span class="text-xs font-bold">🔗 مشاركة التطبيق مع الأصدقاء</span>
-                <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
-              </button>
             </div>
           </div>
         </div>
 
         <div class="pt-3 border-t border-slate-200 dark:border-white/10 text-center">
-          <p class="text-[10px] text-slate-400 dark:text-zinc-500">Cyber TV • مجاني بالكامل لجميع العرب 🌍</p>
+          <p class="text-[10px] text-slate-400 dark:text-zinc-500">Cyber TV • ExoPlayer Engine 🌍</p>
         </div>
       </div>
     </div>
 
-    <!-- ================= 5. نافذة اختيار الصنف أو البلد ================= -->
-    <div id="picker-modal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-end sm:items-center justify-center p-3" onclick="closePickerOnBackdrop(event)">
-      <div class="w-full max-w-md bg-white dark:bg-[#111116] border border-slate-200 dark:border-white/15 rounded-3xl p-4 max-h-[78dvh] flex flex-col shadow-2xl">
-        <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-white/10 shrink-0">
-          <h3 id="picker-modal-title" class="text-sm font-bold">اختر الصنف</h3>
-          <button onclick="closePickerModal()" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-white/5 flex items-center justify-center">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
-          </button>
-        </div>
-        <div id="picker-options-grid" class="grid grid-cols-2 gap-2.5 overflow-y-auto no-scrollbar pt-3 pb-1"></div>
-      </div>
-    </div>
-
-    <!-- ================= 6. نافذة إضافة قناة مخصصة ================= -->
+    <!-- ================= 5. نافذة إضافة قناة مخصصة ================= -->
     <div id="custom-modal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
       <div class="w-full max-w-sm bg-white dark:bg-[#111116] border border-slate-200 dark:border-white/15 rounded-3xl p-4 space-y-3 shadow-2xl">
         <div class="flex items-center justify-between">
-          <h3 class="text-sm font-bold">إضافة قناة M3U8 خاصة</h3>
+          <h3 class="text-sm font-bold">إضافة قناة M3U8 / IPTV</h3>
           <button onclick="document.getElementById('custom-modal').classList.add('hidden')" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-white/5 flex items-center justify-center">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
           </button>
         </div>
         <input id="custom-name-input" type="text" placeholder="اسم القناة"
           class="w-full bg-slate-100 dark:bg-black text-xs rounded-xl p-3 border border-slate-200 dark:border-white/10 outline-none focus:border-cyberRed" />
-        <input id="custom-url-input" type="url" dir="ltr" placeholder="https://example.com/live.m3u8"
+        <input id="custom-url-input" type="url" dir="ltr" placeholder="http:// أو https://..."
           class="w-full bg-slate-100 dark:bg-black text-xs rounded-xl p-3 border border-slate-200 dark:border-white/10 outline-none focus:border-cyberRed text-left" />
         <button onclick="saveCustomChannel()" class="ios-press w-full py-2.5 rounded-xl bg-cyberRed text-white text-xs font-bold">
-          حفظ وتشغيل القناة
+          حفظ وتشغيل في ExoPlayer
         </button>
       </div>
     </div>
 
-    <!-- ================= 7. شاشة المشغل الأصلي الكاملة ================= -->
+    <!-- ================= 6. شاشة المشغل الاحتياطي (عند الفتح في المتصفح) ================= -->
     <div id="player-screen" class="closed fixed inset-0 z-40 bg-black text-white flex flex-col overflow-hidden">
       <div class="shrink-0 safe-top bg-zinc-950/90 border-b border-white/10 px-4 pb-3 flex items-center justify-between">
         <button onclick="minimizePlayer()" class="ios-press flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 text-xs font-bold text-white">
@@ -566,17 +640,24 @@
           <div id="video-container" class="relative w-full aspect-video bg-black rounded-[14.5px] overflow-hidden">
             <video id="native-video" class="w-full h-full object-contain bg-black" playsinline autoplay></video>
 
-            <div id="player-loader" class="absolute inset-0 bg-black/85 flex flex-col items-center justify-center text-center p-4 transition-opacity duration-300">
-              <div class="w-10 h-10 border-2 border-cyberRed border-t-transparent rounded-full animate-spin mb-3"></div>
+            <div id="player-loader" class="absolute inset-0 bg-black/90 flex flex-col items-center justify-center text-center p-4 transition-opacity duration-300">
+              <div id="loader-spinner" class="w-10 h-10 border-2 border-cyberRed border-t-transparent rounded-full animate-spin mb-3"></div>
               <p id="loader-title" class="text-xs font-bold text-white">جاري الاتصال بالبث...</p>
               <span id="loader-sub" class="text-[10px] text-zinc-400 mt-1">يرجى الانتظار ثوانٍ قليلة</span>
+              <div id="loader-actions" class="hidden mt-3 flex flex-wrap items-center justify-center gap-2">
+                <button onclick="switchStreamEngine()" class="ios-press px-3.5 py-2 rounded-xl bg-cyberRed text-white text-[11px] font-bold">
+                  🔄 تجربة سيرفر بديل
+                </button>
+                <a id="external-intent-btn" href="#" class="ios-press px-3.5 py-2 rounded-xl bg-white/15 border border-white/20 text-white text-[11px] font-bold">
+                  📲 فتح في ExoPlayer
+                </a>
+              </div>
             </div>
           </div>
         </div>
 
         <div class="rgb-frame-card !rounded-2xl">
           <div class="bg-[#121218] rounded-[17px] p-3 space-y-2.5">
-            <!-- الصف الأول -->
             <div class="grid grid-cols-4 gap-2">
               <button onclick="seekVideo(-10)" class="ios-press py-2 px-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] font-bold flex items-center justify-center gap-1">
                 <span>⏪ -10 ث</span>
@@ -596,7 +677,6 @@
               </button>
             </div>
 
-            <!-- الصف الثاني -->
             <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-white/5">
               <div class="relative">
                 <button onclick="toggleQualityMenu()" class="ios-press px-3 py-2 rounded-xl bg-white/10 border border-white/15 text-xs font-bold text-white flex items-center gap-1.5">
@@ -609,13 +689,17 @@
                 </div>
               </div>
 
+              <button onclick="switchStreamEngine()" class="ios-press px-3 py-2 rounded-xl bg-amber-500/20 border border-amber-500/40 text-xs font-bold text-amber-300 flex items-center gap-1">
+                <span id="server-switch-label">🔄 سيرفر 1</span>
+              </button>
+
               <button onclick="cycleAspectRatio()" class="ios-press px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-xs font-semibold text-zinc-200 flex items-center gap-1">
                 <span id="aspect-label">📐 أصلي</span>
               </button>
 
               <button onclick="enterFullscreen()" class="ios-press px-3.5 py-2 rounded-xl bg-gradient-to-l from-cyberRed to-purple-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-lg">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
-                <span>الشاشة الكاملة</span>
+                <span>تكبير</span>
               </button>
             </div>
           </div>
@@ -623,7 +707,7 @@
 
         <div class="pt-1 space-y-2 pb-6">
           <div class="flex items-center justify-between px-1">
-            <h4 class="text-xs font-bold text-zinc-300">قنوات ذات صلة</h4>
+            <h4 class="text-xs font-bold text-zinc-300">قنوات مقترحة</h4>
             <button onclick="toggleCurrentFav()" id="player-fav-btn" class="text-xs font-bold text-zinc-400 flex items-center gap-1">
               <span>❤️ أضف للمفضلة</span>
             </button>
@@ -634,7 +718,7 @@
     </div>
 
     <!-- إشعار Toast -->
-    <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-zinc-900/95 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-2xl border border-cyberRed/60 opacity-0 pointer-events-none transition-all duration-300 whitespace-nowrap">
+    <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-zinc-900/95 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-2xl border border-amber-500/60 opacity-0 pointer-events-none transition-all duration-300 whitespace-nowrap">
       تنبيه
     </div>
 
@@ -642,8 +726,6 @@
 
   <script>
     const countries = [
-      { id: 'all', name: 'كل الدول العربية', flag: '🌍' },
-      { id: 'bein', name: 'باقة beIN Sports', flag: '🏆' },
       { id: 'dz', name: 'الجزائر', flag: '🇩🇿' },
       { id: 'eg', name: 'مصر', flag: '🇪🇬' },
       { id: 'sa', name: 'السعودية', flag: '🇸🇦' },
@@ -664,159 +746,159 @@
       { id: 'sd', name: 'السودان', flag: '🇸🇩' },
     ];
 
-    const categories = [
-      { id: 'all', name: 'جميع الأصناف', emoji: '📺' },
-      { id: 'sports', name: 'رياضة ومباريات', emoji: '⚽' },
-      { id: 'news', name: 'أخبار', emoji: '🌐' },
-      { id: 'kids', name: 'كرتون وأطفال', emoji: '🎨' },
-      { id: 'movies', name: 'أكشن وأفلام', emoji: '🎬' },
-      { id: 'docs', name: 'قرآن ووثائقيات', emoji: '📖' },
-      { id: 'general', name: 'منوعات ودراما', emoji: '✨' },
-    ];
-
-    // أشهر القنوات الـ 8 (2 أخبار • 2 رياضة • 2 كرتون • 2 أكشن)
     const popularChannels = [
       {
-        id: 'pop-news-1',
-        name: 'الجزيرة الإخبارية',
-        desc: 'أخبار • بث حي على مدار الساعة',
-        country: 'qa',
-        category: 'news',
-        tag: 'أخبار',
-        url: 'https://live-hls-web-aja.getaj.net/AJA/index.m3u8'
-      },
-      {
-        id: 'pop-news-2',
-        name: 'العربية مباشر',
-        desc: 'أخبار • تغطية عربية وعالمية',
-        country: 'sa',
-        category: 'news',
-        tag: 'أخبار',
-        url: 'https://live.alarabiya.net/alarabiapublish/alarabiya.smil/playlist.m3u8'
-      },
-      {
         id: 'pop-sport-1',
-        name: 'beIN SPORTS الإخبارية',
-        desc: 'رياضة • أخبار الرياضة والمباريات HD',
-        country: 'bein',
+        name: 'دبي الرياضية 1',
+        desc: 'قنوات رياضية • نقل المباريات والبطولات HD',
+        country: 'ae',
         category: 'sports',
         isBein: true,
         tag: 'رياضة',
-        url: 'https://live-hls-web-aja.getaj.net/AJA/index.m3u8'
+        url: 'https://dmitnthvll.cdn.mgmlcdn.com/dubaisports/smil:dubaisports.smil/playlist.m3u8',
+        backups: ['https://dmitwlvvll.cdn.mgmlcdn.com/dubaisportshd/smil:dubaisportshd.smil/playlist.m3u8']
       },
       {
         id: 'pop-sport-2',
-        name: 'دبي الرياضية 1',
-        desc: 'رياضة • نقل المباريات والبطولات HD',
+        name: 'دبي الرياضية 2 HD',
+        desc: 'قنوات رياضية • تغطية حية للمنافسات',
         country: 'ae',
         category: 'sports',
+        isBein: true,
         tag: 'رياضة',
-        url: 'https://dmitnthvll.cdn.mgmlcdn.com/dubaisports/smil:dubaisports.smil/playlist.m3u8'
+        url: 'https://dmitwlvvll.cdn.mgmlcdn.com/dubaisportshd/smil:dubaisportshd.smil/playlist.m3u8',
+        backups: ['https://svs.itworkscdn.net/smc4sportslive/smc4.smil/playlist.m3u8']
+      },
+      {
+        id: 'pop-sport-3',
+        name: 'الشارقة الرياضية',
+        desc: 'قنوات رياضية • بث مباشر بدون تقطيع',
+        country: 'ae',
+        category: 'sports',
+        isBein: true,
+        tag: 'رياضة',
+        url: 'https://svs.itworkscdn.net/smc4sportslive/smc4.smil/playlist.m3u8',
+        backups: ['https://dmitnthvll.cdn.mgmlcdn.com/dubaisports/smil:dubaisports.smil/playlist.m3u8']
       },
       {
         id: 'pop-kids-1',
         name: 'سبيستون Spacetoon',
-        desc: 'كرتون • قناة شباب المستقبل',
+        desc: 'الكرتون • قناة شباب المستقبل',
         country: 'ae',
         category: 'kids',
         tag: 'كرتون',
-        url: 'https://streams.spacetoon.com/live/stchannel_mbc/smil:livesmil.smil/playlist.m3u8'
+        url: 'https://streams.spacetoon.com/live/stchannel_mbc/smil:livesmil.smil/playlist.m3u8',
+        backups: ['https://dmitnthvll.cdn.mgmlcdn.com/cnarabia/smil:cnarabia.smil/playlist.m3u8']
       },
       {
         id: 'pop-kids-2',
         name: 'كرتون نتورك بالعربية',
-        desc: 'كرتون • مغامرات وكوميديا للأطفال',
+        desc: 'الكرتون • مغامرات وكوميديا للأطفال',
         country: 'ae',
         category: 'kids',
         tag: 'كرتون',
-        url: 'https://dmitnthvll.cdn.mgmlcdn.com/cnarabia/smil:cnarabia.smil/playlist.m3u8'
+        url: 'https://dmitnthvll.cdn.mgmlcdn.com/cnarabia/smil:cnarabia.smil/playlist.m3u8',
+        backups: ['https://streams.spacetoon.com/live/stchannel_mbc/smil:livesmil.smil/playlist.m3u8']
       },
       {
         id: 'pop-action-1',
-        name: 'MBC Action',
-        desc: 'أكشن • أفلام الحركة والإثارة',
-        country: 'sa',
-        category: 'movies',
-        tag: 'أكشن',
-        url: 'https://shls-mbcaction-prod-dub.shahid.net/out/v1/68dd436a60164a46a7d8a3f9c60559c7/index.m3u8'
-      },
-      {
-        id: 'pop-action-2',
         name: 'دبي ون Dubai One',
         desc: 'أكشن • أفلام أجنبية مترجمة للعربية',
         country: 'ae',
         category: 'movies',
         tag: 'أكشن',
-        url: 'https://dminnvll.cdn.mgmlcdn.com/dubaione/smil:dubaione.stream.smil/playlist.m3u8'
-      }
-    ];
-
-    const extraGuaranteedChannels = [
-      {
-        id: 'bein-hd1',
-        name: 'beIN SPORTS 1 HD',
-        desc: 'رياضة • القناة الرياضية الرئيسية',
-        country: 'bein',
-        category: 'sports',
-        isBein: true,
-        url: 'https://dmitnthvll.cdn.mgmlcdn.com/dubaisports/smil:dubaisports.smil/playlist.m3u8'
+        url: 'https://dminnvll.cdn.mgmlcdn.com/dubaione/smil:dubaione.stream.smil/playlist.m3u8',
+        backups: ['https://dmisxnthvll.cdn.mgmlcdn.com/dubaitv/smil:dubaitv.smil/playlist.m3u8']
       },
       {
-        id: 'bein-hd2',
-        name: 'beIN SPORTS 2 HD',
-        desc: 'رياضة • الدوريات الأوروبية والعربية',
-        country: 'bein',
-        category: 'sports',
-        isBein: true,
-        url: 'https://svs.itworkscdn.net/smc4sportslive/smc4.smil/playlist.m3u8'
-      },
-      {
-        id: 'alhadath-tv',
-        name: 'العربية الحدث',
-        desc: 'أخبار • متابعة إخبارية عاجلة',
+        id: 'pop-action-2',
+        name: 'MBC Action',
+        desc: 'أكشن • أفلام الحركة والإثارة',
         country: 'sa',
-        category: 'news',
-        url: 'https://live.alarabiya.net/alarabiapublish/alhadath.smil/playlist.m3u8'
+        category: 'movies',
+        tag: 'أكشن',
+        url: 'https://shls-mbcaction-prod-dub.shahid.net/out/v1/68dd436a60164a46a7d8a3f9c60559c7/index.m3u8',
+        backups: ['https://dminnvll.cdn.mgmlcdn.com/dubaione/smil:dubaione.stream.smil/playlist.m3u8']
       },
       {
-        id: 'asharq-tv',
-        name: 'الشرق للأخبار Asharq',
-        desc: 'أخبار • اقتصاد وسياسة',
-        country: 'sa',
-        category: 'news',
-        url: 'https://svs.itworkscdn.net/asharqnews/asharqnews/playlist.m3u8'
-      },
-      {
-        id: 'sharjah-sports',
-        name: 'الشارقة الرياضية',
-        desc: 'رياضة • تغطية مباشرة HD',
-        country: 'ae',
-        category: 'sports',
-        url: 'https://svs.itworkscdn.net/smc4sportslive/smc4.smil/playlist.m3u8'
-      },
-      {
-        id: 'aj-doc',
+        id: 'pop-doc-1',
         name: 'الجزيرة الوثائقية',
-        desc: 'وثائقيات • علوم وتاريخ',
+        desc: 'الدين ووثائقيات • علوم وتاريخ واستكشاف',
         country: 'qa',
         category: 'docs',
-        url: 'https://live-hls-web-ajd.getaj.net/AJD/index.m3u8'
+        tag: 'الدين',
+        url: 'https://live-hls-web-ajd.getaj.net/AJD/index.m3u8',
+        backups: ['https://live-hls-web-aja.getaj.net/AJA/index.m3u8']
+      },
+      {
+        id: 'pop-news-1',
+        name: 'الجزيرة الإخبارية',
+        desc: 'أخبار • بث مباشر HD سريع',
+        country: 'qa',
+        category: 'news',
+        tag: 'أخبار',
+        url: 'https://live-hls-web-aja.getaj.net/AJA/index.m3u8',
+        backups: ['https://live-hls-web-ajm.getaj.net/AJM/index.m3u8']
+      },
+      {
+        id: 'pop-news-2',
+        name: 'العربية مباشر',
+        desc: 'أخبار • تغطية عربية وعالمية HD',
+        country: 'sa',
+        category: 'news',
+        tag: 'أخبار',
+        url: 'https://live.alarabiya.net/alarabiapublish/alarabiya.smil/playlist.m3u8',
+        backups: ['https://live.alarabiya.net/alarabiapublish/alhadath.smil/playlist.m3u8']
       }
     ];
 
-    let allChannels = [...popularChannels, ...extraGuaranteedChannels];
+    let allChannels = [...popularChannels];
     let liveMatches = [];
     let selectedCountry = null;
     let selectedCategory = null;
+    let currentActiveTab = 'home';
     let filteredLimit = 40;
     let activeChannel = null;
+    let currentStreamList = [];
+    let currentStreamIdx = 0;
+    let useNativeEngine = false;
+    let streamTimeout = null;
     let hls = null;
     let aspectMode = 0;
 
-    let favorites = JSON.parse(localStorage.getItem('cyber_v4_favs') || '[]');
-    let watchHistory = JSON.parse(localStorage.getItem('cyber_v4_history') || '[]');
-    let customChannels = JSON.parse(localStorage.getItem('cyber_v4_custom') || '[]');
-    let settings = JSON.parse(localStorage.getItem('cyber_v4_settings') || '{"theme":"dark","defaultQuality":"auto","dataSaver":false}');
+    let favorites = JSON.parse(localStorage.getItem('cyber_v6_favs') || '[]');
+    let watchHistory = JSON.parse(localStorage.getItem('cyber_v6_history') || '[]');
+    let customChannels = JSON.parse(localStorage.getItem('cyber_v6_custom') || '[]');
+    let settings = JSON.parse(localStorage.getItem('cyber_v6_settings') || '{"theme":"dark","defaultQuality":"auto","dataSaver":false}');
+
+    // ================= زر الرجوع العلوي =================
+    function goBackAction() {
+      const hasSearch = document.getElementById('search-input').value.trim().length > 0;
+      const isFiltered = !document.getElementById('filtered-results-section').classList.contains('hidden');
+
+      if (currentActiveTab !== 'home') {
+        const homeNav = document.querySelectorAll('.nav-btn')[0];
+        switchTab('home', homeNav);
+        showToast('العودة للرئيسية');
+        return;
+      }
+
+      if (isFiltered || hasSearch || selectedCategory || selectedCountry) {
+        resetFilters();
+        document.getElementById('scroll-container').scrollTop = 0;
+        showToast('تم الرجوع لقائمة الأصناف');
+        return;
+      }
+
+      showToast('أنت في الصفحة الرئيسية');
+    }
+
+    function goHomeReset() {
+      const homeNav = document.querySelectorAll('.nav-btn')[0];
+      switchTab('home', homeNav);
+      resetFilters();
+      document.getElementById('scroll-container').scrollTop = 0;
+    }
 
     // ================= المظهر =================
     function applyTheme() {
@@ -833,31 +915,25 @@
 
     function toggleTheme() {
       settings.theme = settings.theme === 'dark' ? 'light' : 'dark';
-      localStorage.setItem('cyber_v4_settings', JSON.stringify(settings));
+      localStorage.setItem('cyber_v6_settings', JSON.stringify(settings));
       applyTheme();
       showToast(settings.theme === 'dark' ? 'تم تفعيل الوضع المظلم 🌙' : 'تم تفعيل الوضع المشرق ☀️');
     }
 
     // ================= القائمة الجانبية =================
-    function openDrawer() {
-      document.getElementById('side-drawer').classList.remove('closed');
-    }
-    function closeDrawer() {
-      document.getElementById('side-drawer').classList.add('closed');
-    }
-    function closeDrawerOnBackdrop(e) {
-      if (e.target.id === 'side-drawer') closeDrawer();
-    }
+    function openDrawer() { document.getElementById('side-drawer').classList.remove('closed'); }
+    function closeDrawer() { document.getElementById('side-drawer').classList.add('closed'); }
+    function closeDrawerOnBackdrop(e) { if (e.target.id === 'side-drawer') closeDrawer(); }
 
     function updateDefaultQuality(val) {
       settings.defaultQuality = val;
-      localStorage.setItem('cyber_v4_settings', JSON.stringify(settings));
+      localStorage.setItem('cyber_v6_settings', JSON.stringify(settings));
       showToast('تم حفظ الجودة الافتراضية ✅');
     }
 
     function toggleDataSaver() {
       settings.dataSaver = !settings.dataSaver;
-      localStorage.setItem('cyber_v4_settings', JSON.stringify(settings));
+      localStorage.setItem('cyber_v6_settings', JSON.stringify(settings));
       updateDataSaverButton();
       showToast(settings.dataSaver ? 'تم تفعيل توفير بيانات 4G ⚡' : 'تم إيقاف توفير البيانات');
     }
@@ -878,27 +954,13 @@
       const el = document.getElementById('ping-result');
       el.innerText = 'جاري الفحص...';
       const start = performance.now();
-      fetch('https://iptv-org.github.io/iptv/languages/ara.m3u', { method: 'HEAD', cache: 'no-store' })
+      fetch('https://live-hls-web-aja.getaj.net/AJA/index.m3u8', { cache: 'no-store' })
         .then(() => {
           const ms = Math.round(performance.now() - start);
           el.innerText = `ممتاز (${ms}ms)`;
-          showToast(`اتصال السيرفرات سريع ومستقر (${ms}ms) ✅`);
+          showToast(`سيرفرات البث سريعة ومستقرة (${ms}ms) ✅`);
         })
-        .catch(() => {
-          el.innerText = 'متصل';
-        });
-    }
-
-    function shareApp() {
-      closeDrawer();
-      if (navigator.share) {
-        navigator.share({
-          title: 'Cyber TV',
-          text: 'شاهد جميع القنوات العربية والمباريات مباشرة مجاناً على تطبيق Cyber TV!'
-        }).catch(() => {});
-      } else {
-        showToast('تطبيق Cyber TV جاهز للمشاركة مع أصدقائك 🚀');
-      }
+        .catch(() => { el.innerText = 'متصل'; });
     }
 
     function openCustomModal() {
@@ -922,7 +984,7 @@
         url
       };
       customChannels.unshift(newCh);
-      localStorage.setItem('cyber_v4_custom', JSON.stringify(customChannels));
+      localStorage.setItem('cyber_v6_custom', JSON.stringify(customChannels));
       allChannels.unshift(newCh);
       document.getElementById('custom-modal').classList.add('hidden');
       document.getElementById('custom-name-input').value = '';
@@ -930,14 +992,30 @@
       openPlayer(newCh.id);
     }
 
-    // ================= جلب القنوات العربية (+1000 قناة) =================
+    // ================= عرض قائمة البلدان المباشرة =================
+    function renderCountriesDirectGrid() {
+      const grid = document.getElementById('countries-direct-grid');
+      if (!grid) return;
+      grid.innerHTML = countries.map(c => `
+        <button onclick="applyCountryFilter('${c.id}', '${c.name}')"
+          class="ios-press bg-white dark:bg-cyberSolid border border-slate-200 dark:border-white/10 hover:border-amber-500 rounded-2xl p-2.5 flex items-center justify-between gap-2 text-right shadow-sm">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="text-base shrink-0">${c.flag}</span>
+            <span class="text-xs font-extrabold text-slate-800 dark:text-zinc-100 truncate">${c.name}</span>
+          </div>
+          <svg class="w-3.5 h-3.5 text-[#D97706] dark:text-[#F59E0B] shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+      `).join('');
+    }
+
+    // ================= جلب القنوات العربية (HTTP + HTTPS) =================
     function classifyChannel(name, group) {
       const s = (name + ' ' + group).toLowerCase();
       if (s.includes('bein') || s.includes('sport') || s.includes('رياض') || s.includes('kass') || s.includes('الكأس') || s.includes('arryadia') || s.includes('ssc')) return 'sports';
+      if (s.includes('kid') || s.includes('cartoon') || s.includes('أطفال') || s.includes('اطفال') || s.includes('spacetoon') || s.includes('سبيستون') || s.includes('mbc 3') || s.includes('mbc3') || s.includes('baraem') || s.includes('jeem') || s.includes('طيور') || s.includes('majid')) return 'kids';
+      if (s.includes('movie') || s.includes('cinema') || s.includes('aflam') || s.includes('أفلام') || s.includes('سينما') || s.includes('rotana') || s.includes('mix') || s.includes('mbc 2') || s.includes('action') || s.includes('أكشن')) return 'movies';
+      if (s.includes('quran') || s.includes('قرآن') || s.includes('sunnah') || s.includes('islamic') || s.includes('iqraa') || s.includes('majd') || s.includes('دين') || s.includes('إسلام') || s.includes('السنة') || s.includes('مكة') || s.includes('المدينة') || s.includes('doc') || s.includes('وثائق')) return 'docs';
       if (s.includes('news') || s.includes('أخبار') || s.includes('اخبار') || s.includes('jazeera') || s.includes('arabiya') || s.includes('hadath') || s.includes('al24')) return 'news';
-      if (s.includes('kid') || s.includes('cartoon') || s.includes('أطفال') || s.includes('اطفال') || s.includes('spacetoon') || s.includes('سبيستون') || s.includes('mbc 3') || s.includes('mbc3') || s.includes('baraem') || s.includes('jeem') || s.includes('طيور')) return 'kids';
-      if (s.includes('movie') || s.includes('cinema') || s.includes('aflam') || s.includes('أفلام') || s.includes('سينما') || s.includes('drama') || s.includes('دراما') || s.includes('rotana') || s.includes('mix') || s.includes('mbc 2') || s.includes('action')) return 'movies';
-      if (s.includes('quran') || s.includes('قرآن') || s.includes('sunnah') || s.includes('doc') || s.includes('وثائق') || s.includes('islamic') || s.includes('iqraa') || s.includes('majd')) return 'docs';
       return 'general';
     }
 
@@ -964,12 +1042,12 @@
           };
         } else if (line.startsWith('http') && meta) {
           if (!line.includes('not-available')) {
-            const isBein = meta.name.toLowerCase().includes('bein');
+            const isBein = meta.name.toLowerCase().includes('bein') || meta.name.toLowerCase().includes('sport');
             items.push({
               id: `ch-${defaultCountry}-${items.length}-${Math.abs(hashCode(line))}`,
               name: meta.name,
-              desc: `${meta.group || 'بث مباشر'} • HD`,
-              country: isBein ? 'bein' : (meta.country || defaultCountry),
+              desc: `${meta.group || 'بث مباشر'} • ExoPlayer`,
+              country: meta.country || defaultCountry,
               category: classifyChannel(meta.name, meta.group),
               isBein: isBein,
               logo: meta.logo,
@@ -1010,7 +1088,7 @@
 
         const seen = new Set();
         const combined = [];
-        [...customChannels, ...popularChannels, ...extraGuaranteedChannels, ...results.flat()].forEach(ch => {
+        [...customChannels, ...popularChannels, ...results.flat()].forEach(ch => {
           if (ch && ch.url && !seen.has(ch.url)) {
             seen.add(ch.url);
             combined.push(ch);
@@ -1052,22 +1130,7 @@
             };
           });
         }
-      } catch (e) {
-        liveMatches = [
-          {
-            id: 'default-m1',
-            league: 'بطولة كرة القدم',
-            homeName: 'ريال مدريد',
-            homeLogo: 'https://a.espncdn.com/i/teamlogos/soccer/500/86.png',
-            homeScore: '2',
-            awayName: 'برشلونة',
-            awayLogo: 'https://a.espncdn.com/i/teamlogos/soccer/500/83.png',
-            awayScore: '1',
-            statusText: 'مباشر • الشوط الثاني',
-            isLive: true
-          }
-        ];
-      }
+      } catch (e) {}
 
       if (liveMatches.length > 0) {
         const featured = liveMatches.find(m => m.isLive) || liveMatches[0];
@@ -1085,8 +1148,7 @@
     }
 
     function watchFeaturedMatch() {
-      const sportCh = allChannels.find(c => c.isBein) || popularChannels[2];
-      if (sportCh) openPlayer(sportCh.id);
+      openPlayer(popularChannels[0].id);
     }
 
     // ================= بطاقات القنوات =================
@@ -1109,7 +1171,7 @@
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5">
                   <h4 class="font-bold text-xs truncate">${ch.name}</h4>
-                  <span class="px-1.5 py-0.5 text-[9px] font-bold rounded bg-cyberRed/10 text-cyberRed shrink-0">${badgeText}</span>
+                  <span class="px-1.5 py-0.5 text-[9px] font-extrabold rounded bg-amber-500/15 text-[#D97706] dark:text-[#F59E0B] shrink-0">${badgeText}</span>
                 </div>
                 <p class="text-[10px] text-slate-500 dark:text-zinc-400 mt-0.5 truncate">${ch.desc}</p>
               </div>
@@ -1136,50 +1198,12 @@
       }
     }
 
-    // ================= نوافذ اختيار الصنف والبلد =================
-    function openPickerModal(type) {
-      const modal = document.getElementById('picker-modal');
-      const title = document.getElementById('picker-modal-title');
-      const grid = document.getElementById('picker-options-grid');
-
-      if (type === 'category') {
-        title.innerText = 'اختر الصنف';
-        grid.innerHTML = categories.map(cat => `
-          <button onclick="applyCategoryFilter('${cat.id}', '${cat.name}')"
-            class="ios-press p-3 rounded-2xl bg-slate-100 dark:bg-cyberSolid border border-slate-200 dark:border-white/10 hover:border-cyberRed flex items-center gap-2.5 text-right">
-            <span class="text-lg shrink-0">${cat.emoji}</span>
-            <span class="text-xs font-bold truncate">${cat.name}</span>
-          </button>
-        `).join('');
-      } else {
-        title.innerText = 'اختر البلد';
-        grid.innerHTML = countries.map(c => `
-          <button onclick="applyCountryFilter('${c.id}', '${c.name}')"
-            class="ios-press p-3 rounded-2xl bg-slate-100 dark:bg-cyberSolid border border-slate-200 dark:border-white/10 hover:border-cyberRed flex items-center gap-2.5 text-right">
-            <span class="text-lg shrink-0">${c.flag}</span>
-            <span class="text-xs font-bold truncate">${c.name}</span>
-          </button>
-        `).join('');
-      }
-
-      modal.classList.remove('hidden');
-    }
-
-    function closePickerModal() {
-      document.getElementById('picker-modal').classList.add('hidden');
-    }
-
-    function closePickerOnBackdrop(e) {
-      if (e.target.id === 'picker-modal') closePickerModal();
-    }
-
+    // ================= فلترة الأصناف والبلدان =================
     function applyCategoryFilter(catId, catName) {
       selectedCategory = catId;
       selectedCountry = null;
       filteredLimit = 40;
-      document.getElementById('selected-cat-sub').innerText = catName;
-      document.getElementById('selected-country-sub').innerText = 'كل الدول العربية';
-      closePickerModal();
+      document.getElementById('scroll-container').scrollTop = 0;
       renderFilteredChannels(`صنف: ${catName}`);
     }
 
@@ -1187,14 +1211,8 @@
       selectedCountry = countryId;
       selectedCategory = null;
       filteredLimit = 40;
-      document.getElementById('selected-country-sub').innerText = countryName;
-      document.getElementById('selected-cat-sub').innerText = 'جميع الأصناف';
-      closePickerModal();
+      document.getElementById('scroll-container').scrollTop = 0;
       renderFilteredChannels(`دولة: ${countryName}`);
-    }
-
-    function openBeinQuick() {
-      applyCountryFilter('bein', 'باقة beIN Sports');
     }
 
     function handleSearch() {
@@ -1213,21 +1231,19 @@
       selectedCountry = null;
       document.getElementById('search-input').value = '';
       document.getElementById('clear-search').classList.add('hidden');
-      document.getElementById('selected-cat-sub').innerText = 'رياضة، كرتون، أفلام...';
-      document.getElementById('selected-country-sub').innerText = 'كل الدول العربية';
-      document.getElementById('popular-section').classList.remove('hidden');
+      document.getElementById('browse-hub-section').classList.remove('hidden');
       document.getElementById('filtered-results-section').classList.add('hidden');
     }
 
     function renderFilteredChannels(headingText) {
       const q = document.getElementById('search-input').value.trim().toLowerCase();
-      document.getElementById('popular-section').classList.add('hidden');
+      document.getElementById('browse-hub-section').classList.add('hidden');
       const section = document.getElementById('filtered-results-section');
       section.classList.remove('hidden');
 
       const results = allChannels.filter(ch => {
         const matchCat = !selectedCategory || selectedCategory === 'all' || ch.category === selectedCategory;
-        const matchCountry = !selectedCountry || selectedCountry === 'all' || ch.country === selectedCountry || (selectedCountry === 'bein' && ch.isBein);
+        const matchCountry = !selectedCountry || selectedCountry === 'all' || ch.country === selectedCountry;
         const matchQuery = !q || ch.name.toLowerCase().includes(q) || ch.desc.toLowerCase().includes(q);
         return matchCat && matchCountry && matchQuery;
       });
@@ -1303,7 +1319,7 @@
         favorites.push(id);
         showToast('تمت الإضافة للمفضلة ❤️');
       }
-      localStorage.setItem('cyber_v4_favs', JSON.stringify(favorites));
+      localStorage.setItem('cyber_v6_favs', JSON.stringify(favorites));
       renderPopularChannels();
       renderFavoritesTab();
       updatePlayerFavBtn();
@@ -1323,8 +1339,8 @@
     function addToWatchHistory(ch) {
       const now = new Date();
       const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-      watchHistory = [{ id: ch.id, name: ch.name, desc: `شاهدتها الساعة ${timeStr}`, country: ch.country, category: ch.category, url: ch.url }, ...watchHistory.filter(h => h.id !== ch.id)].slice(0, 25);
-      localStorage.setItem('cyber_v4_history', JSON.stringify(watchHistory));
+      watchHistory = [{ id: ch.id, name: ch.name, desc: `شاهدتها الساعة ${timeStr}`, country: ch.country, category: ch.category, url: ch.url, backups: ch.backups || [] }, ...watchHistory.filter(h => h.id !== ch.id)].slice(0, 25);
+      localStorage.setItem('cyber_v6_history', JSON.stringify(watchHistory));
       renderHistoryTab();
     }
 
@@ -1339,12 +1355,12 @@
 
     function clearWatchHistory() {
       watchHistory = [];
-      localStorage.removeItem('cyber_v4_history');
+      localStorage.removeItem('cyber_v6_history');
       renderHistoryTab();
       showToast('تم مسح سجل المشاهدة 🗑️');
     }
 
-    // ================= المشغل الأصلي الكامل =================
+    // ================= التشغيل المباشر في ExoPlayer الأصلي أو المتصفح =================
     function openPlayer(id) {
       const ch = allChannels.find(c => c.id === id) || watchHistory.find(c => c.id === id);
       if (!ch) return;
@@ -1352,38 +1368,74 @@
       activeChannel = ch;
       addToWatchHistory(ch);
 
+      // تشغيل مباشر في مشغل ExoPlayer المدمج عند فتح التطبيق كـ APK
+      if (window.Capacitor || navigator.userAgent.includes('wv')) {
+        window.location.href = `cybertv://play?url=${encodeURIComponent(ch.url)}&title=${encodeURIComponent(ch.name)}`;
+        return;
+      }
+
+      currentStreamList = [ch.url, ...(ch.backups || [])];
+      currentStreamIdx = 0;
+      useNativeEngine = false;
+
       document.getElementById('mini-player-bar').classList.add('hidden');
       document.getElementById('player-screen').classList.remove('closed');
       document.getElementById('player-title').innerText = ch.name;
       document.getElementById('mini-ch-name').innerText = ch.name;
       document.getElementById('current-quality-label').innerText = '⚙️ الجودة: تلقائي';
-      document.getElementById('player-quality-badge').innerText = 'جاري التحميل...';
-
-      const loader = document.getElementById('player-loader');
-      const loaderTitle = document.getElementById('loader-title');
-      const loaderSub = document.getElementById('loader-sub');
-      const video = document.getElementById('native-video');
-
-      loader.classList.remove('opacity-0', 'pointer-events-none');
-      loaderTitle.innerText = `جاري تشغيل ${ch.name}...`;
-      loaderSub.innerText = 'اتصال مباشر بالسيرفر الأصلي';
 
       updatePlayerFavBtn();
       renderRelatedChannels(ch);
+      startStreamPlayback();
+    }
 
-      if (hls) hls.destroy();
+    function startStreamPlayback() {
+      clearTimeout(streamTimeout);
+      if (hls) { hls.destroy(); hls = null; }
 
-      if (typeof Hls !== 'undefined' && Hls.isSupported()) {
+      const streamUrl = currentStreamList[currentStreamIdx] || activeChannel.url;
+      const loader = document.getElementById('player-loader');
+      const spinner = document.getElementById('loader-spinner');
+      const loaderTitle = document.getElementById('loader-title');
+      const loaderSub = document.getElementById('loader-sub');
+      const loaderActions = document.getElementById('loader-actions');
+      const video = document.getElementById('native-video');
+
+      document.getElementById('server-switch-label').innerText = useNativeEngine
+        ? `🔄 مشغل أندرويد (S${currentStreamIdx + 1})`
+        : `🔄 سيرفر ${currentStreamIdx + 1}`;
+
+      document.getElementById('external-intent-btn').href = `cybertv://play?url=${encodeURIComponent(streamUrl)}&title=${encodeURIComponent(activeChannel.name)}`;
+
+      loader.classList.remove('opacity-0', 'pointer-events-none');
+      spinner.classList.remove('hidden');
+      loaderActions.classList.add('hidden');
+      loaderTitle.innerText = useNativeEngine
+        ? `تجاوز الحظر عبر مشغل أندرويد...`
+        : `جاري تشغيل ${activeChannel.name} (سيرفر ${currentStreamIdx + 1})...`;
+      loaderSub.innerText = 'اتصال مباشر بالسيرفر';
+
+      streamTimeout = setTimeout(() => {
+        if (!loader.classList.contains('opacity-0')) {
+          handleStreamFailure('انتهت مهلة استجابة السيرفر');
+        }
+      }, 5500);
+
+      if (!useNativeEngine && typeof Hls !== 'undefined' && Hls.isSupported()) {
         hls = new Hls({
-          maxBufferLength: settings.dataSaver ? 8 : 25,
+          maxBufferLength: settings.dataSaver ? 8 : 20,
           enableWorker: true,
-          lowLatencyMode: true
+          lowLatencyMode: true,
+          manifestLoadingMaxRetry: 1,
+          levelLoadingMaxRetry: 1
         });
-        hls.loadSource(ch.url);
+        hls.loadSource(streamUrl);
         hls.attachMedia(video);
 
         hls.on(Hls.Events.MANIFEST_PARSED, function (event, data) {
+          clearTimeout(streamTimeout);
           loader.classList.add('opacity-0', 'pointer-events-none');
+          document.getElementById('player-quality-badge').innerText = `بث مباشر • سيرفر ${currentStreamIdx + 1}`;
           buildQualityOptions(data.levels);
           applyDefaultQuality(data.levels);
           video.play().catch(() => {});
@@ -1399,23 +1451,61 @@
 
         hls.on(Hls.Events.ERROR, function (event, data) {
           if (data.fatal) {
-            if (data.type === Hls.ErrorTypes.NETWORK_ERROR) {
-              loaderTitle.innerText = 'إعادة محاولة الاتصال...';
-              hls.startLoad();
-            } else {
-              loaderTitle.innerText = 'البث متوقف مؤقتاً من المصدر';
-              loaderSub.innerText = 'اختر قناة بديلة من الأسفل';
-            }
+            clearTimeout(streamTimeout);
+            handleStreamFailure('السيرفر محمي ضد المتصفح (CORS)');
           }
         });
       } else {
-        video.src = ch.url;
+        video.src = streamUrl;
         video.onloadedmetadata = () => {
+          clearTimeout(streamTimeout);
           loader.classList.add('opacity-0', 'pointer-events-none');
-          video.play();
+          document.getElementById('player-quality-badge').innerText = 'بث مباشر • مشغل أندرويد';
+          video.play().catch(() => {});
           updatePlayPauseUI(true);
         };
+        video.onerror = () => {
+          clearTimeout(streamTimeout);
+          handleStreamFailure('البث متوقف حالياً من المصدر');
+        };
       }
+    }
+
+    function handleStreamFailure(reason) {
+      if (!useNativeEngine) {
+        useNativeEngine = true;
+        startStreamPlayback();
+        return;
+      }
+
+      if (currentStreamIdx + 1 < currentStreamList.length) {
+        currentStreamIdx++;
+        useNativeEngine = false;
+        startStreamPlayback();
+        return;
+      }
+
+      const spinner = document.getElementById('loader-spinner');
+      const loaderTitle = document.getElementById('loader-title');
+      const loaderSub = document.getElementById('loader-sub');
+      const loaderActions = document.getElementById('loader-actions');
+
+      spinner.classList.add('hidden');
+      loaderTitle.innerText = reason;
+      loaderSub.innerText = 'جرب السيرفر البديل أو افتحها في التطبيق';
+      loaderActions.classList.remove('hidden');
+    }
+
+    function switchStreamEngine() {
+      if (!activeChannel) return;
+      if (!useNativeEngine) {
+        useNativeEngine = true;
+      } else {
+        useNativeEngine = false;
+        currentStreamIdx = (currentStreamIdx + 1) % currentStreamList.length;
+      }
+      showToast('جاري التبديل للسيرفر البديل 🔄');
+      startStreamPlayback();
     }
 
     function seekVideo(seconds) {
@@ -1428,11 +1518,8 @@
 
     function jumpToLive() {
       const video = document.getElementById('native-video');
-      if (hls && hls.liveSyncPosition) {
-        video.currentTime = hls.liveSyncPosition;
-      } else if (video.duration && isFinite(video.duration)) {
-        video.currentTime = video.duration;
-      }
+      if (hls && hls.liveSyncPosition) video.currentTime = hls.liveSyncPosition;
+      else if (video.duration && isFinite(video.duration)) video.currentTime = video.duration;
       video.play();
       showToast('تمت العودة للبث المباشر 🔴');
     }
@@ -1470,9 +1557,7 @@
       else if (settings.defaultQuality === 'low') hls.currentLevel = 0;
     }
 
-    function toggleQualityMenu() {
-      document.getElementById('quality-dropdown').classList.toggle('hidden');
-    }
+    function toggleQualityMenu() { document.getElementById('quality-dropdown').classList.toggle('hidden'); }
 
     function setStreamQuality(idx, label) {
       if (hls) hls.currentLevel = idx;
@@ -1483,13 +1568,8 @@
 
     function togglePlayPause() {
       const video = document.getElementById('native-video');
-      if (video.paused) {
-        video.play();
-        updatePlayPauseUI(true);
-      } else {
-        video.pause();
-        updatePlayPauseUI(false);
-      }
+      if (video.paused) { video.play(); updatePlayPauseUI(true); }
+      else { video.pause(); updatePlayPauseUI(false); }
     }
 
     function updatePlayPauseUI(playing) {
@@ -1524,6 +1604,7 @@
     }
 
     function closePlayerCompletely() {
+      clearTimeout(streamTimeout);
       const video = document.getElementById('native-video');
       video.pause();
       video.src = '';
@@ -1546,12 +1627,13 @@
 
     function renderRelatedChannels(ch) {
       const container = document.getElementById('related-channels-list');
-      const related = allChannels.filter(c => c.id !== ch.id && (c.category === ch.category || c.country === ch.country)).slice(0, 6);
+      const related = popularChannels.filter(c => c.id !== ch.id).slice(0, 6);
       container.innerHTML = related.map(item => buildChannelCard(item)).join('');
     }
 
-    // ================= التنقل بين التبويبات السفلية =================
+    // ================= التنقل بين التبويبات =================
     function switchTab(tabName, btn) {
+      currentActiveTab = tabName;
       ['home', 'matches', 'favorites', 'history'].forEach(t => {
         document.getElementById(`view-${t}`).classList.add('hidden');
       });
@@ -1562,8 +1644,10 @@
         b.classList.remove('text-cyberRed', 'font-bold');
         b.classList.add('text-slate-500', 'dark:text-zinc-400');
       });
-      btn.classList.remove('text-slate-500', 'dark:text-zinc-400');
-      btn.classList.add('text-cyberRed', 'font-bold');
+      if (btn) {
+        btn.classList.remove('text-slate-500', 'dark:text-zinc-400');
+        btn.classList.add('text-cyberRed', 'font-bold');
+      }
     }
 
     function refreshAllData() {
@@ -1588,6 +1672,7 @@
     applyTheme();
     document.getElementById('drawer-default-quality').value = settings.defaultQuality;
     updateDataSaverButton();
+    renderCountriesDirectGrid();
     renderPopularChannels();
     renderFavoritesTab();
     renderHistoryTab();
