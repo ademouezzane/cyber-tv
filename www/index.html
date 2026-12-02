@@ -2,10 +2,10 @@
 <html lang="ar" dir="rtl" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Cyber TV — Beta 1.0</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Cyber TV</title>
 
-  <!-- خط عربي عصري -->
+  <!-- خط عربي احترافي -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -14,7 +14,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
-  <!-- HLS.js لتشغيل روابط m3u8 -->
+  <!-- HLS.js المشغل الأصلي -->
   <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
 
   <script>
@@ -27,8 +27,8 @@
           },
           colors: {
             cyberBlack: '#000000',
-            cyberCard: 'rgba(24, 24, 28, 0.72)',
-            cyberSolid: '#141417',
+            cyberSolid: '#0F0F14',
+            cyberCard: '#16161D',
             cyberRed: '#FF1E42',
             cyberRedDark: '#B80D29',
           }
@@ -38,794 +38,380 @@
   </script>
 
   <style>
-    * {
+    /* إخفاء شريط التمرير الأبيض نهائياً على الكمبيوتر والأندرويد */
+    *, *::before, *::after {
       -webkit-tap-highlight-color: transparent;
       user-select: none;
+      box-sizing: border-box;
+      scrollbar-width: none !important;
+      -ms-overflow-style: none !important;
     }
-    body {
-      font-family: 'IBM Plex Sans Arabic', sans-serif;
-      background-color: #09090b;
-    }
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
+    *::-webkit-scrollbar {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+      background: transparent !important;
     }
 
-    /* تأثير ضغط iOS */
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden !important;
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+    }
+
+    /* تأثير ضغط iOS ناعم */
     .ios-press {
-      transition: transform 0.16s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.16s ease, border-color 0.2s ease;
+      transition: transform 0.15s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.15s ease;
     }
     .ios-press:active {
       transform: scale(0.96);
       opacity: 0.85;
     }
 
-    /* بلور زجاجي iOS */
-    .ios-glass {
-      background: rgba(18, 18, 22, 0.75);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
+    /* بلور زجاجي متوافق مع الوضع المظلم والمشرق */
+    .dark .ios-glass {
+      background: rgba(9, 9, 13, 0.86);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+    }
+    html:not(.dark) .ios-glass {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
     }
 
-    /* حواف RGB مشبعة ومتوهجة */
-    @keyframes rgb-shift {
+    /* حركات RGB متوهجة */
+    @keyframes rgb-flow {
       0% { background-position: 0% 50%; }
       50% { background-position: 100% 50%; }
       100% { background-position: 0% 50%; }
     }
-    .rgb-border-box {
+
+    .rgb-frame-hero {
       position: relative;
-      border-radius: 20px;
+      border-radius: 24px;
       padding: 1.5px;
-      background: linear-gradient(120deg, #ff1e42, #ff007f, #7928ca, #00d2ff, #ff1e42);
-      background-size: 300% 300%;
-      animation: rgb-shift 5s ease infinite;
-      box-shadow: 0 0 22px rgba(255, 30, 66, 0.25);
-    }
-    .rgb-border-subtle {
-      position: relative;
-      border-radius: 22px;
-      padding: 1px;
-      background: linear-gradient(135deg, rgba(255, 30, 66, 0.85), rgba(121, 40, 202, 0.45), rgba(0, 210, 255, 0.65));
+      background: linear-gradient(125deg, #ff1e42, #ff007f, #7928ca, #00d2ff, #00ff9d, #ff1e42);
+      background-size: 350% 350%;
+      animation: rgb-flow 5s ease infinite;
+      box-shadow: 0 8px 28px rgba(255, 30, 66, 0.2);
     }
 
-    /* نبض البث المباشر */
+    .rgb-frame-card {
+      position: relative;
+      border-radius: 18px;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(255, 30, 66, 0.75), rgba(121, 40, 202, 0.45), rgba(0, 210, 255, 0.65));
+      background-size: 250% 250%;
+      animation: rgb-flow 7s ease infinite;
+    }
+
+    .rgb-pill-active {
+      background: linear-gradient(120deg, #ff1e42, #d90429, #7928ca);
+      background-size: 200% 200%;
+      animation: rgb-flow 4s ease infinite;
+      box-shadow: 0 4px 16px rgba(255, 30, 66, 0.35);
+    }
+
+    .rgb-line-top {
+      position: relative;
+    }
+    .rgb-line-top::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1.5px;
+      background: linear-gradient(90deg, #ff1e42, #7928ca, #00d2ff, #ff1e42);
+      background-size: 300% 100%;
+      animation: rgb-flow 5s linear infinite;
+    }
+
     @keyframes pulse-live {
       0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.35; transform: scale(0.85); }
+      50% { opacity: 0.35; transform: scale(0.8); }
     }
-    .live-dot {
-      animation: pulse-live 1.4s infinite;
+    .live-dot { animation: pulse-live 1.3s infinite; }
+
+    /* حركات القوائم المنبثقة والمشغل */
+    #player-screen {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+    #player-screen.closed {
+      transform: translateY(100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #side-drawer-panel {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #side-drawer.closed #side-drawer-panel {
+      transform: translateX(100%);
+    }
+    #side-drawer.closed {
+      pointer-events: none;
+      opacity: 0;
+    }
+    #side-drawer {
+      transition: opacity 0.25s ease;
     }
   </style>
 </head>
-<body class="flex justify-center min-h-screen">
+<body class="bg-slate-100 dark:bg-cyberBlack text-slate-900 dark:text-white transition-colors duration-300">
 
-  <!-- إطار الهاتف (430px) -->
-  <div class="w-full max-w-[430px] min-h-screen bg-cyberBlack text-white relative shadow-[0_0_60px_rgba(255,30,66,0.15)] overflow-x-hidden pb-36 sm:my-4 sm:min-h-[880px] sm:rounded-[48px] sm:border-[6px] sm:border-zinc-800/90">
+  <!-- حاوية التطبيق الرئيسية: متوافقة 100% مع كل مقاسات شاشات الأندرويد -->
+  <div class="w-full h-full flex flex-col relative overflow-hidden bg-slate-50 dark:bg-cyberBlack">
 
-    <!-- إضاءة خلفية حمراء خفيفة في الأعلى -->
-    <div class="pointer-events-none absolute top-0 inset-x-0 h-64 bg-gradient-to-b from-cyberRed/15 via-purple-900/5 to-transparent"></div>
+    <!-- توهج علوي خفيف -->
+    <div class="pointer-events-none absolute top-0 inset-x-0 h-64 bg-gradient-to-b from-cyberRed/10 via-purple-900/5 to-transparent z-0"></div>
 
-    <!-- الهيدر + المشغل الثابت -->
-    <header class="sticky top-0 z-30 ios-glass border-b border-white/10">
-      
-      <!-- شريط الحالة العلوي iOS -->
-      <div class="flex justify-between items-center text-[11px] font-semibold text-zinc-300 px-6 pt-3 pb-1.5">
-        <span>9:41</span>
-        <div class="w-24 h-5 bg-black border border-white/10 rounded-full hidden sm:flex items-center justify-end px-2">
-          <span class="w-2 h-2 rounded-full bg-cyberRed/80"></span>
-        </div>
-        <div class="flex items-center gap-1.5">
-          <i data-lucide="wifi" class="w-3.5 h-3.5 text-white"></i>
-          <i data-lucide="battery-full" class="w-4 h-4 text-cyberRed"></i>
-        </div>
-      </div>
+    <!-- ================= 1. الهيدر العلوي الثابت (لا يتحرك أبداً) ================= -->
+    <header class="shrink-0 z-30 ios-glass border-b border-slate-200/80 dark:border-white/10 px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <!-- زر القائمة الجانبية -->
+        <button onclick="openDrawer()" aria-label="القائمة الجانبية"
+          class="ios-press w-10 h-10 rounded-2xl bg-white dark:bg-cyberSolid border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-800 dark:text-white shadow-sm">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
 
-      <!-- شريط العلامة التجارية Cyber TV + اللوغو -->
-      <div class="flex items-center justify-between px-4 py-2">
+        <!-- شعار Cyber TV -->
         <div class="flex items-center gap-2.5">
-          <div class="rgb-border-subtle !rounded-2xl shadow-lg shadow-cyberRed/30">
-            <img src="https://i.postimg.cc/zDbjPn40/file-00000000f94c82109bc2a9f6bed4e4b3.png" 
-                 alt="Cyber TV Logo" 
-                 class="w-10 h-10 rounded-[15px] object-cover bg-black" />
+          <div class="rgb-frame-card !rounded-2xl shadow-md shadow-cyberRed/20">
+            <img src="https://i.postimg.cc/zDbjPn40/file-00000000f94c82109bc2a9f6bed4e4b3.png"
+                 alt="Cyber TV"
+                 class="w-9 h-9 rounded-[15px] object-cover bg-black" />
           </div>
           <div>
-            <div class="flex items-center gap-1.5">
-              <h1 class="text-base font-bold tracking-wide bg-gradient-to-l from-white via-white to-red-300 bg-clip-text text-transparent">
-                Cyber TV
-              </h1>
-              <span class="px-1.5 py-0.5 text-[9px] font-bold rounded bg-cyberRed/20 text-cyberRed border border-cyberRed/40">
-                BETA
-              </span>
-            </div>
-            <p class="text-[10px] text-zinc-400">بث مباشر فائق السرعة</p>
-          </div>
-        </div>
-
-        <div class="flex items-center gap-2">
-          <!-- زر توفير البيانات -->
-          <button id="data-saver-btn" onclick="toggleDataSaver()" title="وضع توفير الإنترنت"
-            class="ios-press w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-zinc-300">
-            <i data-lucide="zap" class="w-4 h-4"></i>
-          </button>
-          <!-- مؤشر البث -->
-          <div class="flex items-center gap-1.5 bg-cyberRed/15 border border-cyberRed/40 px-2.5 py-1.5 rounded-full">
-            <span class="w-2 h-2 rounded-full bg-cyberRed live-dot"></span>
-            <span class="text-[10px] font-bold text-cyberRed">LIVE</span>
+            <h1 class="text-sm font-bold tracking-wide text-slate-900 dark:text-white">
+              Cyber TV
+            </h1>
+            <p id="header-status" class="text-[10px] text-slate-500 dark:text-zinc-400 flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 live-dot"></span>
+              <span>متصل • بث مباشر</span>
+            </p>
           </div>
         </div>
       </div>
 
-      <!-- مشغل الفيديو بإطار RGB مشبع -->
-      <div id="player-section" class="px-3 pb-3">
-        <div class="rgb-border-box">
-          <div class="relative w-full aspect-video bg-black rounded-[18.5px] overflow-hidden">
-            <video id="video-player" class="w-full h-full object-contain bg-black" controls playsinline></video>
-
-            <!-- شاشة الانتظار / التحميل فوق المشغل -->
-            <div id="player-overlay" class="absolute inset-0 bg-black/80 backdrop-blur-sm flex flex-col items-center justify-center text-center p-4 pointer-events-none transition-opacity duration-300">
-              <img src="https://i.postimg.cc/zDbjPn40/file-00000000f94c82109bc2a9f6bed4e4b3.png" 
-                   class="w-12 h-12 rounded-2xl mb-2.5 opacity-90 shadow-lg shadow-cyberRed/40" alt="Logo" />
-              <p id="overlay-text" class="text-xs font-semibold text-zinc-200">اختر دولة أو قناة من الأسفل لبدء المشاهدة</p>
-              <span class="text-[10px] text-zinc-500 mt-1">مشغل Cyber المدمج جاهز</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- شريط التحكم أسفل المشغل (اسم القناة + السيرفرات + مشغل خارجي) -->
-        <div class="mt-2.5 flex items-center justify-between gap-2 px-1">
-          <div class="truncate flex-1">
-            <span class="text-[10px] text-zinc-500 block">يُبث الآن</span>
-            <h2 id="current-channel-name" class="text-xs font-bold text-white truncate">اختر قناة للبدء...</h2>
-          </div>
-
-          <!-- أزرار الجودة + مشغل خارجي -->
-          <div class="flex items-center gap-1 shrink-0">
-            <button onclick="switchServer(this, 'FHD')" class="srv-btn active px-2 py-1 rounded-lg bg-cyberRed text-white text-[10px] font-bold shadow-sm shadow-cyberRed/40">FHD</button>
-            <button onclick="switchServer(this, 'HD')" class="srv-btn px-2 py-1 rounded-lg bg-white/5 text-zinc-400 text-[10px] font-semibold border border-white/5">HD</button>
-            <button onclick="switchServer(this, '4G')" class="srv-btn px-2 py-1 rounded-lg bg-white/5 text-zinc-400 text-[10px] font-semibold border border-white/5">4G</button>
-            <button onclick="openExternalPlayer()" title="فتح في مشغل خارجي VLC / MX"
-              class="ios-press mr-1 px-2 py-1 rounded-lg bg-white/10 text-zinc-200 text-[10px] font-semibold flex items-center gap-1 border border-white/10">
-              <i data-lucide="external-link" class="w-3 h-3 text-cyberRed"></i>
-              <span>خارجي</span>
-            </button>
-          </div>
-        </div>
+      <!-- أزرار سريعة في الهيدر -->
+      <div class="flex items-center gap-2">
+        <button onclick="toggleTheme()" title="تبديل المظهر"
+          class="ios-press w-9 h-9 rounded-2xl bg-white dark:bg-cyberSolid border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-700 dark:text-zinc-200 shadow-sm">
+          <i id="header-theme-icon" data-lucide="sun" class="w-4 h-4 text-amber-500"></i>
+        </button>
+        <button id="refresh-btn" onclick="refreshAllData()" title="تحديث"
+          class="ios-press w-9 h-9 rounded-2xl bg-white dark:bg-cyberSolid border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-700 dark:text-zinc-200 shadow-sm">
+          <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+        </button>
       </div>
     </header>
 
-    <!-- ================= تبويب 1: القنوات (الرئيسية) ================= -->
-    <main id="tab-channels" class="px-4 pt-3 space-y-4">
+    <!-- ================= 2. منطقة المحتوى المتغيرة (الوحيدة القابلة للتمرير) ================= -->
+    <div id="scroll-container" class="flex-1 overflow-y-auto no-scrollbar relative z-10 pb-6">
 
-      <!-- شريط البحث الزجاجي -->
-      <div class="relative">
-        <i data-lucide="search" class="w-4 h-4 text-zinc-400 absolute right-3.5 top-1/2 -translate-y-1/2"></i>
-        <input id="search-input" oninput="renderChannels()" type="text" placeholder="ابحث عن قناة (الجزائرية، سبيستون، أكشن، رياضة...)" 
-          class="w-full bg-cyberSolid/90 text-xs rounded-2xl py-3 pr-10 pl-4 outline-none border border-white/10 focus:border-cyberRed transition-all placeholder:text-zinc-500" />
-      </div>
+      <!-- ============ تبويب: الرئيسية ============ -->
+      <main id="view-home" class="px-4 pt-3.5 space-y-4 max-w-2xl mx-auto">
 
-      <!-- قسم شاهدت مؤخراً (يظهر تلقائياً عند مشاهدة قناة) -->
-      <div id="recent-section" class="hidden">
-        <div class="flex items-center justify-between mb-2 px-1">
-          <span class="text-[11px] font-bold text-zinc-400 flex items-center gap-1">
-            <i data-lucide="history" class="w-3.5 h-3.5 text-cyberRed"></i>
-            شاهدت مؤخراً
-          </span>
+        <!-- 1. بطاقة المباراة الحالية والنتيجة الحية -->
+        <div class="rgb-frame-hero">
+          <div class="bg-white dark:bg-gradient-to-br dark:from-[#13131A] dark:via-[#0B0B0F] dark:to-[#180A11] rounded-[22.5px] p-4 shadow-sm">
+            <div class="flex items-center justify-between mb-2.5">
+              <span class="px-2.5 py-0.5 rounded-full bg-cyberRed/15 border border-cyberRed/30 text-cyberRed text-[10px] font-bold flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-cyberRed live-dot"></span>
+                <span id="hero-match-badge">المباراة الحالية</span>
+              </span>
+              <span id="hero-match-league" class="text-[10px] text-slate-500 dark:text-zinc-400 font-semibold">مباشر الآن</span>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 py-1">
+              <!-- الفريق الأول -->
+              <div class="flex flex-col items-center text-center w-1/3">
+                <div class="w-11 h-11 rounded-2xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 flex items-center justify-center p-2 mb-1.5">
+                  <img id="hero-home-logo" src="https://a.espncdn.com/i/teamlogos/soccer/500/86.png" onerror="this.src='https://cdn-icons-png.flaticon.com/512/53/53283.png'" class="w-7 h-7 object-contain" alt="Home" />
+                </div>
+                <span id="hero-home-name" class="text-xs font-bold line-clamp-1">ريال مدريد</span>
+              </div>
+
+              <!-- النتيجة والوقت -->
+              <div class="flex flex-col items-center justify-center w-1/3">
+                <div class="px-3.5 py-1.5 rounded-2xl bg-slate-900 dark:bg-black border border-slate-700 dark:border-white/10">
+                  <span id="hero-score" class="text-base font-extrabold tracking-wider text-white">2 - 1</span>
+                </div>
+                <span id="hero-minute" class="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 mt-1.5">مباشر • 72'</span>
+              </div>
+
+              <!-- الفريق الثاني -->
+              <div class="flex flex-col items-center text-center w-1/3">
+                <div class="w-11 h-11 rounded-2xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 flex items-center justify-center p-2 mb-1.5">
+                  <img id="hero-away-logo" src="https://a.espncdn.com/i/teamlogos/soccer/500/83.png" onerror="this.src='https://cdn-icons-png.flaticon.com/512/53/53283.png'" class="w-7 h-7 object-contain" alt="Away" />
+                </div>
+                <span id="hero-away-name" class="text-xs font-bold line-clamp-1">برشلونة</span>
+              </div>
+            </div>
+
+            <button onclick="watchFeaturedMatch()"
+              class="ios-press mt-3 w-full py-2.5 rounded-2xl rgb-pill-active text-white text-xs font-bold flex items-center justify-center gap-2">
+              <i data-lucide="play" class="w-4 h-4 fill-white"></i>
+              <span>مشاهدة المباراة مباشرة</span>
+            </button>
+          </div>
         </div>
-        <div id="recent-list" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
-      </div>
 
-      <!-- شريط الدول (Countries) -->
-      <div>
-        <div class="flex items-center justify-between mb-2 px-1">
-          <h3 class="text-xs font-bold text-zinc-300">الدول العربية</h3>
-          <span class="text-[10px] text-cyberRed font-medium">اختر بلداً</span>
-        </div>
-        <div id="countries-bar" class="flex gap-2 overflow-x-auto no-scrollbar py-0.5">
-          <!-- يتم توليده بـ JS -->
-        </div>
-      </div>
-
-      <!-- شريط التصنيفات (Genres: أطفال، أكشن، رياضة...) -->
-      <div>
-        <div class="flex items-center justify-between mb-2 px-1">
-          <h3 class="text-xs font-bold text-zinc-300">التصنيفات</h3>
-        </div>
-        <div id="categories-bar" class="flex gap-2 overflow-x-auto no-scrollbar py-0.5">
-          <!-- يتم توليده بـ JS -->
-        </div>
-      </div>
-
-      <!-- قائمة القنوات المفلترة -->
-      <div>
-        <div class="flex items-center justify-between mb-2.5 px-1">
-          <h3 id="list-heading" class="text-sm font-bold">جميع القنوات</h3>
-          <span id="channels-count" class="text-[11px] text-zinc-400 bg-white/5 px-2.5 py-0.5 rounded-full">0 قناة</span>
+        <!-- 2. شريط البحث الفوري -->
+        <div class="rgb-frame-card !rounded-2xl">
+          <div class="relative bg-white dark:bg-cyberSolid rounded-[15px]">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 dark:text-zinc-400 absolute right-3.5 top-1/2 -translate-y-1/2"></i>
+            <input id="search-input" oninput="handleSearch()" type="text"
+              placeholder="ابحث عن أي قناة عربية (beIN، سبيستون، الجزيرة، MBC...)"
+              class="w-full bg-transparent text-xs rounded-[15px] py-3 pr-10 pl-9 outline-none placeholder:text-slate-400 dark:placeholder:text-zinc-500" />
+            <button id="clear-search" onclick="resetFilters()" class="hidden absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-cyberRed">
+              <i data-lucide="x-circle" class="w-4 h-4"></i>
+            </button>
+          </div>
         </div>
 
-        <div id="channels-list" class="space-y-2.5">
-          <!-- بطاقات القنوات -->
+        <!-- 3. قسم: أشهر القنوات (2 أخبار • 2 رياضة • 2 كرتون • 2 أكشن) -->
+        <div id="popular-section" class="space-y-2.5">
+          <div class="flex items-center justify-between px-1">
+            <h2 class="text-sm font-bold flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-cyberRed"></span>
+              <span>أشهر القنوات</span>
+            </h2>
+            <span class="text-[10px] text-slate-500 dark:text-zinc-400 font-semibold">أخبار • رياضة • كرتون • أكشن</span>
+          </div>
+
+          <div id="popular-channels-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
         </div>
-      </div>
 
-    </main>
+        <!-- 4. زرا: اختر الصنف و اختر البلد (تحت أشهر القنوات مباشرة) -->
+        <div class="grid grid-cols-2 gap-3 pt-1">
+          <!-- زر اختر الصنف -->
+          <button onclick="openPickerModal('category')" class="ios-press rgb-frame-card !rounded-2xl text-right">
+            <div class="bg-white dark:bg-cyberSolid rounded-[15px] p-3.5 flex items-center justify-between">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-9 h-9 rounded-xl bg-cyberRed/15 border border-cyberRed/30 flex items-center justify-center shrink-0">
+                  <i data-lucide="layout-grid" class="w-4 h-4 text-cyberRed"></i>
+                </div>
+                <div class="min-w-0">
+                  <span class="block text-xs font-bold truncate">اختر الصنف</span>
+                  <span id="selected-cat-sub" class="block text-[10px] text-slate-500 dark:text-zinc-400 truncate">رياضة، كرتون، أفلام...</span>
+                </div>
+              </div>
+              <i data-lucide="chevron-left" class="w-4 h-4 text-slate-400 shrink-0"></i>
+            </div>
+          </button>
 
-    <!-- ================= تبويب 2: جدول المباريات ================= -->
-    <section id="tab-matches" class="hidden px-4 pt-4 space-y-4">
-      <div class="rgb-border-subtle">
-        <div class="bg-cyberSolid rounded-[21px] p-4">
-          <div class="flex items-center justify-between">
+          <!-- زر اختر البلد -->
+          <button onclick="openPickerModal('country')" class="ios-press rgb-frame-card !rounded-2xl text-right">
+            <div class="bg-white dark:bg-cyberSolid rounded-[15px] p-3.5 flex items-center justify-between">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-9 h-9 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center shrink-0">
+                  <i data-lucide="globe" class="w-4 h-4 text-cyan-500"></i>
+                </div>
+                <div class="min-w-0">
+                  <span class="block text-xs font-bold truncate">اختر البلد</span>
+                  <span id="selected-country-sub" class="block text-[10px] text-slate-500 dark:text-zinc-400 truncate">كل الدول العربية</span>
+                </div>
+              </div>
+              <i data-lucide="chevron-left" class="w-4 h-4 text-slate-400 shrink-0"></i>
+            </div>
+          </button>
+        </div>
+
+        <!-- 5. نتائج الفلترة حسب الصنف أو البلد أو البحث (تظهر عند الاختيار) -->
+        <div id="filtered-results-section" class="hidden space-y-2.5 pt-1">
+          <div class="flex items-center justify-between bg-white dark:bg-cyberSolid border border-slate-200 dark:border-white/10 rounded-2xl px-3.5 py-2.5">
+            <div class="flex items-center gap-2">
+              <span id="filtered-title" class="text-xs font-bold text-cyberRed">نتائج التصنيف</span>
+              <span id="filtered-count" class="text-[10px] bg-cyberRed/15 text-cyberRed px-2 py-0.5 rounded-full font-bold">0</span>
+            </div>
+            <button onclick="resetFilters()" class="ios-press text-[11px] font-bold text-slate-600 dark:text-zinc-300 flex items-center gap-1 bg-slate-100 dark:bg-white/10 px-2.5 py-1 rounded-xl">
+              <i data-lucide="rotate-ccw" class="w-3 h-3"></i>
+              <span>رجوع</span>
+            </button>
+          </div>
+
+          <div id="filtered-channels-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+
+          <button id="load-more-btn" onclick="loadMoreFiltered()"
+            class="hidden ios-press w-full py-3 rounded-2xl bg-white dark:bg-cyberSolid border border-cyberRed/40 text-xs font-bold">
+            عرض المزيد من القنوات...
+          </button>
+        </div>
+
+      </main>
+
+      <!-- ============ تبويب: المباريات ============ -->
+      <section id="view-matches" class="hidden px-4 pt-4 space-y-3.5 max-w-2xl mx-auto">
+        <div class="rgb-frame-card">
+          <div class="bg-white dark:bg-cyberSolid rounded-[17px] p-4 flex items-center justify-between">
             <div>
-              <span class="text-[10px] font-bold text-cyberRed uppercase">مباشر اليوم</span>
-              <h2 class="text-base font-bold mt-0.5">أهم مباريات اليوم</h2>
+              <span class="text-[10px] font-bold text-cyberRed">نتائج حية ومباشرة</span>
+              <h2 class="text-base font-bold mt-0.5">مباريات اليوم</h2>
             </div>
-            <span class="text-[11px] text-zinc-400 bg-white/5 px-3 py-1 rounded-full">توقيت الجزائر 🇩🇿</span>
+            <span class="text-[10px] bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 px-3 py-1 rounded-full font-semibold">بتوقيت جهازك</span>
           </div>
         </div>
-      </div>
+        <div id="matches-list-container" class="space-y-3"></div>
+      </section>
 
-      <div id="matches-list" class="space-y-3">
-        <!-- بطاقة مباراة 1 -->
-        <div class="bg-cyberSolid border border-white/10 rounded-[22px] p-4">
-          <div class="flex justify-between items-center text-[10px] text-zinc-400 mb-3">
-            <span class="font-semibold text-zinc-300">دوري أبطال أوروبا</span>
-            <span class="px-2 py-0.5 rounded-full bg-cyberRed/20 text-cyberRed font-bold flex items-center gap-1">
-              <span class="w-1.5 h-1.5 rounded-full bg-cyberRed live-dot"></span> جارية الآن
-            </span>
+      <!-- ============ تبويب: المفضلة ============ -->
+      <section id="view-favorites" class="hidden px-4 pt-4 space-y-3.5 max-w-2xl mx-auto">
+        <div class="flex items-center justify-between px-1">
+          <h2 class="text-base font-bold">قنواتي المفضلة</h2>
+          <span id="fav-count-badge" class="text-xs text-cyberRed font-bold">0 محفوظة</span>
+        </div>
+        <div id="favorites-list-container" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+      </section>
+
+      <!-- ============ تبويب: السجل (بدل الإعدادات في الأسفل) ============ -->
+      <section id="view-history" class="hidden px-4 pt-4 space-y-3.5 max-w-2xl mx-auto">
+        <div class="flex items-center justify-between px-1">
+          <div>
+            <h2 class="text-base font-bold">سجل المشاهدة</h2>
+            <p class="text-[10px] text-slate-500 dark:text-zinc-400">آخر القنوات التي قمت بتشغيلها</p>
           </div>
-          <div class="flex items-center justify-between my-2">
-            <div class="flex flex-col items-center w-1/3 text-center">
-              <div class="w-11 h-11 rounded-2xl bg-white/5 flex items-center justify-center text-lg font-bold mb-1">⚪</div>
-              <span class="text-xs font-bold">ريال مدريد</span>
-            </div>
-            <div class="text-center w-1/3">
-              <span class="text-lg font-bold tracking-widest text-white">2 - 1</span>
-              <span class="block text-[10px] text-cyberRed mt-0.5">الدقيقة 68'</span>
-            </div>
-            <div class="flex flex-col items-center w-1/3 text-center">
-              <div class="w-11 h-11 rounded-2xl bg-white/5 flex items-center justify-center text-lg font-bold mb-1">🔵</div>
-              <span class="text-xs font-bold">مانشستر سيتي</span>
-            </div>
-          </div>
-          <button onclick="watchMatchChannel(7)" class="ios-press mt-3 w-full py-2.5 rounded-xl bg-gradient-to-l from-cyberRed to-rose-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-lg shadow-cyberRed/25">
-            <i data-lucide="play" class="w-3.5 h-3.5 fill-white"></i>
-            <span>شاهد المباراة مباشرة</span>
+          <button onclick="clearWatchHistory()" class="ios-press px-3 py-1.5 rounded-xl bg-red-500/10 border border-red-500/20 text-cyberRed text-[11px] font-bold flex items-center gap-1">
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+            <span>مسح السجل</span>
           </button>
         </div>
+        <div id="history-list-container" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+      </section>
 
-        <!-- بطاقة مباراة 2 -->
-        <div class="bg-cyberSolid border border-white/10 rounded-[22px] p-4">
-          <div class="flex justify-between items-center text-[10px] text-zinc-400 mb-3">
-            <span class="font-semibold text-zinc-300">الرابطة المحترفة الجزائرية</span>
-            <span class="px-2 py-0.5 rounded-full bg-white/10 text-zinc-300 font-semibold">21:00</span>
-          </div>
-          <div class="flex items-center justify-between my-2">
-            <div class="flex flex-col items-center w-1/3 text-center">
-              <div class="w-11 h-11 rounded-2xl bg-green-500/10 text-green-400 flex items-center justify-center text-sm font-bold mb-1">MCA</div>
-              <span class="text-xs font-bold">مولودية الجزائر</span>
-            </div>
-            <div class="text-center w-1/3">
-              <span class="text-sm font-bold text-zinc-400">VS</span>
-              <span class="block text-[10px] text-zinc-500 mt-0.5">القناة الشبابية</span>
-            </div>
-            <div class="flex flex-col items-center w-1/3 text-center">
-              <div class="w-11 h-11 rounded-2xl bg-red-500/10 text-red-400 flex items-center justify-center text-sm font-bold mb-1">CRB</div>
-              <span class="text-xs font-bold">شباب بلوزداد</span>
-            </div>
-          </div>
-          <button onclick="watchMatchChannel(1)" class="ios-press mt-3 w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-bold flex items-center justify-center gap-1.5 border border-white/10">
-            <i data-lucide="tv" class="w-3.5 h-3.5 text-cyberRed"></i>
-            <span>افتح القناة الناقلة</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= تبويب 3: المفضلة والإعدادات ================= -->
-    <section id="tab-favorites" class="hidden px-4 pt-4 space-y-4">
-      <div class="flex items-center justify-between px-1">
-        <h2 class="text-base font-bold">قنواتي المفضلة</h2>
-        <span id="fav-count" class="text-xs text-cyberRed font-semibold">0 محفوظة</span>
-      </div>
-
-      <div id="favorites-list" class="space-y-2.5">
-        <!-- القنوات المحفوظة -->
-      </div>
-
-      <!-- بطاقة VIP ترويجية لربط متجرك مستقبلاً -->
-      <div class="rgb-border-box mt-6">
-        <div class="bg-cyberSolid rounded-[18.5px] p-4 text-center">
-          <span class="px-2.5 py-0.5 rounded-full bg-cyberRed/20 text-cyberRed text-[10px] font-bold">Cyber VIP</span>
-          <h3 class="text-sm font-bold mt-2">هل تريد باقات 4K خاصة بدون إعلانات؟</h3>
-          <p class="text-[11px] text-zinc-400 mt-1">احصل على اشتراك خاص ثابت 100% لجميع البطولات والأفلام</p>
-          <button onclick="showToast('سيتم ربط هذا الزر بمتجرك أو حسابك على تيليغرام')" class="ios-press mt-3 px-5 py-2 rounded-full bg-cyberRed text-white text-xs font-bold shadow-md shadow-cyberRed/30">
-            اطلب اشتراك خاص
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- مساحة بانر إعلاني نظيف أسفل الشاشة (فوق شريط التنقل) -->
-    <div id="ad-banner" class="fixed sm:absolute bottom-[66px] inset-x-0 z-20 px-3">
-      <div class="bg-zinc-900/95 border border-white/10 rounded-xl px-3 py-2 flex items-center justify-between backdrop-blur-md">
-        <div class="flex items-center gap-2">
-          <span class="px-1.5 py-0.5 text-[8px] font-bold bg-zinc-700 text-zinc-300 rounded">إعلان</span>
-          <p class="text-[10px] text-zinc-300 truncate">مساحة إعلانية ذكية (Adsterra / Monetag)</p>
-        </div>
-        <button onclick="document.getElementById('ad-banner').style.display='none'" class="text-zinc-500 hover:text-white">
-          <i data-lucide="x" class="w-3.5 h-3.5"></i>
-        </button>
-      </div>
     </div>
 
-    <!-- شريط التنقل السفلي الزجاجي بحافة RGB علوية -->
-    <nav class="fixed sm:absolute bottom-0 inset-x-0 z-30 ios-glass border-t border-cyberRed/30 px-6 py-2.5 flex justify-around items-center">
-      <button onclick="switchMainTab('channels', this)" class="nav-btn active flex flex-col items-center gap-1 text-cyberRed">
-        <i data-lucide="tv-2" class="w-5 h-5"></i>
-        <span class="text-[10px] font-bold">القنوات</span>
-      </button>
-      <button onclick="switchMainTab('matches', this)" class="nav-btn flex flex-col items-center gap-1 text-zinc-400">
-        <i data-lucide="trophy" class="w-5 h-5"></i>
-        <span class="text-[10px] font-medium">المباريات</span>
-      </button>
-      <button onclick="switchMainTab('favorites', this)" class="nav-btn flex flex-col items-center gap-1 text-zinc-400">
-        <i data-lucide="heart" class="w-5 h-5"></i>
-        <span class="text-[10px] font-medium">المفضلة</span>
-      </button>
-    </nav>
-
-    <!-- إشعار ديناميكي علوي iOS -->
-    <div id="toast" class="fixed top-12 left-1/2 -translate-x-1/2 z-50 bg-zinc-900/95 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-2xl border border-cyberRed/50 backdrop-blur-md opacity-0 pointer-events-none transition-all duration-300">
-      تنبيه
-    </div>
-
-  </div>
-
-  <script>
-    lucide.createIcons();
-
-    // قائمة الدول
-    const countries = [
-      { id: 'all', name: 'الكل', flag: '🌍' },
-      { id: 'dz', name: 'الجزائر', flag: '🇩🇿' },
-      { id: 'eg', name: 'مصر', flag: '🇪🇬' },
-      { id: 'sa', name: 'السعودية', flag: '🇸🇦' },
-      { id: 'qa', name: 'قطر', flag: '🇶🇦' },
-      { id: 'ae', name: 'الإمارات', flag: '🇦🇪' },
-      { id: 'ma', name: 'المغرب', flag: '🇲🇦' },
-    ];
-
-    // قائمة التصنيفات
-    const categories = [
-      { id: 'all', name: 'الكل', icon: 'layout-grid' },
-      { id: 'sports', name: 'رياضة', icon: 'trophy' },
-      { id: 'action', name: 'أكشن وأفلام', icon: 'clapperboard' },
-      { id: 'kids', name: 'أطفال وكرتون', icon: 'sparkles' },
-      { id: 'news', name: 'أخبار', icon: 'globe' },
-      { id: 'docs', name: 'وثائقيات ودين', icon: 'book-open' },
-    ];
-
-    // قاعدة بيانات القنوات التجريبية (Beta)
-    const channels = [
-      {
-        id: 1,
-        name: "الجزائرية الشبابية TV6",
-        desc: "بث مباشر • رياضة وترفيه جزائري",
-        country: "dz",
-        category: "sports",
-        quality: "HD",
-        url: "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8"
-      },
-      {
-        id: 2,
-        name: "الجزائرية الإخبارية AL24",
-        desc: "الأخبار الوطنية والدولية",
-        country: "dz",
-        category: "news",
-        quality: "FHD",
-        url: "https://live-hls-web-aja.getaj.net/AJA/index.m3u8"
-      },
-      {
-        id: 3,
-        name: "الجزيرة الإخبارية",
-        desc: "تغطية حية على مدار الساعة",
-        country: "qa",
-        category: "news",
-        quality: "1080p",
-        url: "https://live-hls-web-aja.getaj.net/AJA/index.m3u8"
-      },
-      {
-        id: 4,
-        name: "سبيستون Spacetoon",
-        desc: "قناة شباب المستقبل • كرتون",
-        country: "ae",
-        category: "kids",
-        quality: "HD",
-        url: "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8"
-      },
-      {
-        id: 5,
-        name: "روتانا سينما Action",
-        desc: "أفلام عربية وأكشن متواصل",
-        country: "sa",
-        category: "action",
-        quality: "FHD",
-        url: "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8"
-      },
-      {
-        id: 6,
-        name: "العربية مباشر",
-        desc: "نشرة الأخبار والبرامج السياسية",
-        country: "sa",
-        category: "news",
-        quality: "FHD",
-        url: "https://live.alarabiya.net/alarabiapublish/alarabiya.smil/playlist.m3u8"
-      },
-      {
-        id: 7,
-        name: "أبو ظبي الرياضية 1",
-        desc: "نقل البطولات العربية والعالمية",
-        country: "ae",
-        category: "sports",
-        quality: "FHD",
-        url: "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8"
-      },
-      {
-        id: 8,
-        name: "أون تايم سبورتس",
-        desc: "الدوري المصري واستوديوهات التحليل",
-        country: "eg",
-        category: "sports",
-        quality: "HD",
-        url: "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8"
-      },
-      {
-        id: 9,
-        name: "الجزيرة الوثائقية",
-        desc: "أفلام وثائقية وعلوم وطبيعة",
-        country: "qa",
-        category: "docs",
-        quality: "HD",
-        url: "https://live-hls-web-ajd.getaj.net/AJD/index.m3u8"
-      },
-      {
-        id: 10,
-        name: "الرياضية المغربية Arryadia",
-        desc: "نقل المنافسات الرياضية المغربية",
-        country: "ma",
-        category: "sports",
-        quality: "HD",
-        url: "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8"
-      },
-      {
-        id: 11,
-        name: "MBC 3 أطفال",
-        desc: "برامج ومسلسلات الرسوم المتحركة",
-        country: "sa",
-        category: "kids",
-        quality: "HD",
-        url: "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8"
-      },
-      {
-        id: 12,
-        name: "MBC Action أكشن",
-        desc: "أقوى أفلام الإثارة والمغامرة",
-        country: "ae",
-        category: "action",
-        quality: "FHD",
-        url: "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8"
-      }
-    ];
-
-    let selectedCountry = 'all';
-    let selectedCategory = 'all';
-    let activeChannel = null;
-    let hls = null;
-    let favorites = JSON.parse(localStorage.getItem('cyber_favs') || '[]');
-    let recentIds = JSON.parse(localStorage.getItem('cyber_recent') || '[]');
-    let dataSaver = false;
-
-    // رسم شريط الدول
-    function renderCountries() {
-      const container = document.getElementById('countries-bar');
-      container.innerHTML = countries.map(c => {
-        const active = c.id === selectedCountry;
-        return `
-          <button onclick="selectCountry('${c.id}')" 
-            class="ios-press px-3.5 py-2 rounded-2xl text-xs font-bold flex items-center gap-1.5 whitespace-nowrap border transition-all ${
-              active 
-                ? 'bg-cyberRed text-white border-cyberRed shadow-md shadow-cyberRed/30' 
-                : 'bg-cyberSolid text-zinc-300 border-white/10 hover:border-white/20'
-            }">
-            <span class="text-sm">${c.flag}</span>
-            <span>${c.name}</span>
-          </button>
-        `;
-      }).join('');
-    }
-
-    // رسم شريط التصنيفات
-    function renderCategories() {
-      const container = document.getElementById('categories-bar');
-      container.innerHTML = categories.map(cat => {
-        const active = cat.id === selectedCategory;
-        return `
-          <button onclick="selectCategory('${cat.id}')" 
-            class="ios-press px-3.5 py-2 rounded-full text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap border transition-all ${
-              active 
-                ? 'bg-white text-black border-white font-bold shadow-sm' 
-                : 'bg-cyberSolid text-zinc-400 border-white/10 hover:text-white'
-            }">
-            <i data-lucide="${cat.icon}" class="w-3.5 h-3.5 ${active ? 'text-cyberRed' : ''}"></i>
-            <span>${cat.name}</span>
-          </button>
-        `;
-      }).join('');
-      lucide.createIcons();
-    }
-
-    // رسم بطاقة قناة واحدة
-    function createChannelCard(ch) {
-      const isPlaying = activeChannel && activeChannel.id === ch.id;
-      const isFav = favorites.includes(ch.id);
-      const countryObj = countries.find(c => c.id === ch.country) || { flag: '📺' };
-
-      return `
-        <div onclick="playChannel(${ch.id})" 
-          class="ios-press cursor-pointer p-3.5 rounded-[22px] flex items-center justify-between border transition-all ${
-            isPlaying 
-              ? 'bg-cyberRed/15 border-cyberRed shadow-lg shadow-cyberRed/10' 
-              : 'bg-cyberSolid/95 border-white/10 hover:border-cyberRed/40'
-          }">
-          <div class="flex items-center gap-3 min-w-0">
-            <div class="w-11 h-11 rounded-2xl bg-black border border-white/10 flex items-center justify-center text-lg shrink-0 relative">
-              <span>${countryObj.flag}</span>
-              ${isPlaying ? '<span class="w-2.5 h-2.5 rounded-full bg-cyberRed live-dot absolute -top-1 -right-1"></span>' : ''}
+    <!-- ================= شريط المشغل المصغر العائم (فوق شريط التنقل الثابت) ================= -->
+    <div id="mini-player-bar" class="hidden shrink-0 z-30 px-3 pb-2 bg-transparent">
+      <div class="rgb-frame-card !rounded-2xl shadow-xl max-w-2xl mx-auto">
+        <div class="bg-white dark:bg-[#121218] rounded-[17px] px-3 py-2 flex items-center justify-between gap-2">
+          <div onclick="maximizePlayer()" class="flex items-center gap-2.5 min-w-0 flex-1 cursor-pointer">
+            <div class="w-9 h-9 rounded-xl bg-cyberRed/15 border border-cyberRed/30 flex items-center justify-center shrink-0">
+              <i data-lucide="tv" class="w-4 h-4 text-cyberRed"></i>
             </div>
             <div class="min-w-0">
-              <div class="flex items-center gap-1.5">
-                <h4 class="font-bold text-xs text-white truncate">${ch.name}</h4>
-                <span class="px-1.5 py-0.5 rounded bg-white/10 text-[9px] font-bold text-zinc-300 shrink-0">${ch.quality}</span>
-              </div>
-              <p class="text-[11px] text-zinc-400 mt-0.5 truncate">${ch.desc}</p>
+              <p id="mini-ch-name" class="text-xs font-bold truncate">اسم القناة</p>
+              <span class="text-[10px] text-emerald-600 dark:text-emerald-400 flex items-center gap-1 font-semibold">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 live-dot"></span>
+                <span>اضغط لتكبير المشغل</span>
+              </span>
             </div>
           </div>
-
-          <div class="flex items-center gap-2 shrink-0">
-            <!-- زر المفضلة -->
-            <button onclick="event.stopPropagation(); toggleFavorite(${ch.id})" 
-              class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center hover:bg-white/10">
-              <i data-lucide="heart" class="w-4 h-4 ${isFav ? 'text-cyberRed fill-cyberRed' : 'text-zinc-500'}"></i>
-            </button>
-            <!-- زر التشغيل -->
-            <div class="w-8 h-8 rounded-full ${isPlaying ? 'bg-cyberRed text-white shadow-md shadow-cyberRed/40' : 'bg-white/10 text-zinc-300'} flex items-center justify-center">
-              <i data-lucide="${isPlaying ? 'volume-2' : 'play'}" class="w-4 h-4"></i>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    // رسم قائمة القنوات المفلترة
-    function renderChannels() {
-      const list = document.getElementById('channels-list');
-      const query = document.getElementById('search-input').value.trim().toLowerCase();
-
-      const filtered = channels.filter(ch => {
-        const matchCountry = selectedCountry === 'all' || ch.country === selectedCountry;
-        const matchCat = selectedCategory === 'all' || ch.category === selectedCategory;
-        const matchQuery = !query || ch.name.toLowerCase().includes(query) || ch.desc.toLowerCase().includes(query);
-        return matchCountry && matchCat && matchQuery;
-      });
-
-      document.getElementById('channels-count').innerText = `${filtered.length} قناة`;
-
-      if (filtered.length === 0) {
-        list.innerHTML = `
-          <div class="text-center py-10 bg-cyberSolid/50 rounded-3xl border border-white/5">
-            <i data-lucide="tv-off" class="w-8 h-8 text-zinc-600 mx-auto mb-2"></i>
-            <p class="text-xs text-zinc-400">لا توجد قنوات مطابقة لهذا الفلتر حالياً</p>
-          </div>
-        `;
-      } else {
-        list.innerHTML = filtered.map(ch => createChannelCard(ch)).join('');
-      }
-
-      renderFavoritesTab();
-      renderRecentBar();
-      lucide.createIcons();
-    }
-
-    // تشغيل قناة في المشغل المدمج
-    function playChannel(id) {
-      const ch = channels.find(c => c.id === id);
-      if (!ch) return;
-
-      activeChannel = ch;
-      document.getElementById('current-channel-name').innerText = ch.name;
-      const overlay = document.getElementById('player-overlay');
-      const overlayText = document.getElementById('overlay-text');
-      const video = document.getElementById('video-player');
-
-      overlay.classList.remove('opacity-0');
-      overlayText.innerText = `جاري الاتصال ببث ${ch.name}...`;
-
-      // حفظ في شاهدت مؤخراً
-      recentIds = [id, ...recentIds.filter(item => item !== id)].slice(0, 5);
-      localStorage.setItem('cyber_recent', JSON.stringify(recentIds));
-
-      renderChannels();
-
-      if (hls) {
-        hls.destroy();
-      }
-
-      if (Hls.isSupported()) {
-        hls = new Hls({
-          maxBufferLength: dataSaver ? 10 : 30
-        });
-        hls.loadSource(ch.url);
-        hls.attachMedia(video);
-        hls.on(Hls.Events.MANIFEST_PARSED, function () {
-          overlay.classList.add('opacity-0');
-          video.play().catch(() => {
-            showToast('اضغط على زر التشغيل داخل الفيديو');
-          });
-        });
-        hls.on(Hls.Events.ERROR, function (event, data) {
-          if (data.fatal) {
-            overlayText.innerText = 'تعذر التشغيل في المتصفح (جرب المشغل الخارجي أو نسخة APK)';
-          }
-        });
-      } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
-        video.src = ch.url;
-        video.addEventListener('loadedmetadata', function () {
-          overlay.classList.add('opacity-0');
-          video.play();
-        });
-      }
-    }
-
-    // تشغيل قناة من جدول المباريات
-    function watchMatchChannel(channelId) {
-      const channelsNavBtn = document.querySelector('.nav-btn');
-      switchMainTab('channels', channelsNavBtn);
-      playChannel(channelId);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    // شريط شاهدت مؤخراً
-    function renderRecentBar() {
-      const section = document.getElementById('recent-section');
-      const list = document.getElementById('recent-list');
-      if (recentIds.length === 0) {
-        section.classList.add('hidden');
-        return;
-      }
-      section.classList.remove('hidden');
-      list.innerHTML = recentIds.map(id => {
-        const ch = channels.find(c => c.id === id);
-        if (!ch) return '';
-        return `
-          <button onclick="playChannel(${ch.id})" class="ios-press px-3 py-1.5 rounded-xl bg-cyberSolid border border-white/10 text-[11px] font-semibold text-zinc-200 whitespace-nowrap flex items-center gap-1.5">
-            <span class="w-1.5 h-1.5 rounded-full bg-cyberRed"></span>
-            <span>${ch.name}</span>
+          <button onclick="closePlayerCompletely()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-white/5 flex items-center justify-center text-slate-500 dark:text-zinc-400 hover:text-cyberRed">
+            <i data-lucide="x" class="w-4 h-4"></i>
           </button>
-        `;
-      }).join('');
-    }
+        </div>
+      </div>
+    </div>
 
-    // المفضلة
-    function toggleFavorite(id) {
-      if (favorites.includes(id)) {
-        favorites = favorites.filter(f => f !== id);
-        showToast('تمت الإزالة من المفضلة');
-      } else {
-        favorites.push(id);
-        showToast('تمت الإضافة إلى المفضلة ❤️');
-      }
-      localStorage.setItem('cyber_favs', JSON.stringify(favorites));
-      renderChannels();
-    }
-
-    function renderFavoritesTab() {
-      const list = document.getElementById('favorites-list');
-      document.getElementById('fav-count').innerText = `${favorites.length} محفوظة`;
-      const favChannels = channels.filter(c => favorites.includes(c.id));
-
-      if (favChannels.length === 0) {
-        list.innerHTML = `
-          <div class="text-center py-8 bg-cyberSolid/60 rounded-3xl border border-white/5">
-            <p class="text-xs text-zinc-400">اضغط على أيقونة القلب ❤️ بجانب أي قناة لحفظها هنا</p>
-          </div>
-        `;
-      } else {
-        list.innerHTML = favChannels.map(ch => createChannelCard(ch)).join('');
-      }
-    }
-
-    // اختيار الدولة والتصنيف
-    function selectCountry(id) {
-      selectedCountry = id;
-      renderCountries();
-      renderChannels();
-    }
-
-    function selectCategory(id) {
-      selectedCategory = id;
-      renderCategories();
-      renderChannels();
-    }
-
-    // تبديل السيرفرات
-    function switchServer(btn, quality) {
-      document.querySelectorAll('.srv-btn').forEach(b => {
-        b.className = 'srv-btn px-2 py-1 rounded-lg bg-white/5 text-zinc-400 text-[10px] font-semibold border border-white/5';
-      });
-      btn.className = 'srv-btn active px-2 py-1 rounded-lg bg-cyberRed text-white text-[10px] font-bold shadow-sm shadow-cyberRed/40';
-      showToast(`تم التحويل إلى جودة ${quality}`);
-    }
-
-    // وضع توفير البيانات
-    function toggleDataSaver() {
-      dataSaver = !dataSaver;
-      const btn = document.getElementById('data-saver-btn');
-      if (dataSaver) {
-        btn.className = 'ios-press w-9 h-9 rounded-full bg-cyberRed/20 border border-cyberRed flex items-center justify-center text-cyberRed';
-        showToast('تم تفعيل وضع توفير الإنترنت 4G ⚡');
-      } else {
-        btn.className = 'ios-press w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-zinc-300';
-        showToast('تم إيقاف وضع توفير الإنترنت');
-      }
-    }
-
-    // مشغل خارجي (VLC / MX Player)
-    function openExternalPlayer() {
-      if (!activeChannel) {
-        showToast('اختر قناة أولاً لفتحها في مشغل خارجي');
-        return;
-      }
-      showToast(`جاري إرسال رابط ${activeChannel.name} إلى VLC / MX Player...`);
-      // في الأندرويد APK سيفتح قائمة المشغلات المثبتة عبر Intent
-      window.location.href = `intent:${activeChannel.url}#Intent;type=video/*;end`;
-    }
-
-    // التنقل بين التبويبات السفلية
-    function switchMainTab(tabName, btn) {
-      document.getElementById('tab-channels').classList.add('hidden');
-      document.getElementById('tab-matches').classList.add('hidden');
-      document.getElementById('tab-favorites').classList.add('hidden');
-
-      document.getElementById(`tab-${tabName}`).classList.remove('hidden');
-
-      document.querySelectorAll('.nav-btn').forEach(b => {
-        b.classList.remove('text-cyberRed', 'font-bold');
-        b.classList.add('text-zinc-400');
-      });
-      btn.classList.remove('text-zinc-400');
-      btn.classList.add('text-cyberRed', 'font-bold');
-    }
-
-    // إشعار سريع
-    let toastTimer;
-    function showToast(text) {
-      const toast = document.getElementById('toast');
-      toast.innerText = text;
-      toast.classList.remove('opacity-0');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.add('opacity-0');
-      }, 2200);
-    }
-
-    // التشغيل الأولي
-    renderCountries();
-    renderCategories();
-    renderChannels();
-  </script>
-</body>
-</html>
+    <!-- ================= 3. شريط التنقل السفلي الثابت (لا يتحرك أبداً) ================= -->
+    <nav class="shrink-0 z-30 ios-glass rgb-line-top border-t border-slate-200 dark:border-white/10 px-4 py-2.5 flex justify-around items-center">
+      <button onclick="switchTab('home', this)" class="nav-btn active flex flex-col items-center gap-1 text-cyberRed">
+        <i data-lucide="tv-2" class="w-5 h-5"></i>
+        <span class="text-[10px] font-bold">الرئيسية</span>
+      </button>
+      <button onclick="switchTab('matches', this)" class="nav-btn flex flex-col items-center gap-1
