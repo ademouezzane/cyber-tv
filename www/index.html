@@ -174,7 +174,7 @@
 
     <div class="pointer-events-none absolute top-0 inset-x-0 h-64 bg-gradient-to-b from-cyberRed/10 via-purple-900/5 to-transparent z-0"></div>
 
-    <!-- ================= 1. الهيدر العلوي الثابت مع زر الرجوع وزر الإشعارات ================= -->
+    <!-- ================= 1. الهيدر العلوي الثابت ================= -->
     <header class="shrink-0 z-30 ios-glass safe-top border-b border-slate-200/80 dark:border-white/10 px-3 pb-3 flex items-center justify-between gap-1.5">
       <div class="flex items-center gap-1.5 min-w-0">
         <!-- زر القائمة الجانبية -->
@@ -209,7 +209,6 @@
 
       <!-- أزرار اليسار: جرس الإشعارات + المظهر + تحديث -->
       <div class="flex items-center gap-1.5 shrink-0">
-        <!-- زر جرس الإشعارات والأخبار -->
         <button onclick="openNewsModal()" aria-label="الإشعارات والأخبار"
           class="ios-press relative w-9 h-9 rounded-2xl bg-white dark:bg-cyberSolid border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-800 dark:text-white shadow-sm">
           <svg class="w-4 h-4 text-[#D97706] dark:text-[#F59E0B]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -293,7 +292,7 @@
           </div>
         </div>
 
-        <!-- 3. قسم: اختر الصنف (باللون الأصفر الغامق وخط عريض + القوائم بالترتيب المطلوب) -->
+        <!-- 3. قسم: اختر الصنف -->
         <div id="browse-hub-section" class="space-y-4">
 
           <div class="rgb-frame-gold">
@@ -320,7 +319,6 @@
 
           <!-- القوائم بالترتيب: 1. قنوات رياضية • 2. الكرتون • 3. أكشن • 4. الدين -->
           <div class="grid grid-cols-2 gap-2.5">
-            <!-- 1. قنوات رياضية -->
             <button onclick="applyCategoryFilter('sports', 'قنوات رياضية')"
               class="ios-press rgb-frame-gold text-right">
               <div class="bg-white dark:bg-cyberSolid rounded-[16.8px] p-3.5 flex items-center gap-3 h-full">
@@ -336,7 +334,6 @@
               </div>
             </button>
 
-            <!-- 2. الكرتون -->
             <button onclick="applyCategoryFilter('kids', 'الكرتون')"
               class="ios-press rgb-frame-gold text-right">
               <div class="bg-white dark:bg-cyberSolid rounded-[16.8px] p-3.5 flex items-center gap-3 h-full">
@@ -352,7 +349,6 @@
               </div>
             </button>
 
-            <!-- 3. أكشن -->
             <button onclick="applyCategoryFilter('movies', 'أكشن')"
               class="ios-press rgb-frame-gold text-right">
               <div class="bg-white dark:bg-cyberSolid rounded-[16.8px] p-3.5 flex items-center gap-3 h-full">
@@ -369,7 +365,6 @@
               </div>
             </button>
 
-            <!-- 4. الدين -->
             <button onclick="applyCategoryFilter('docs', 'الدين')"
               class="ios-press rgb-frame-gold text-right">
               <div class="bg-white dark:bg-cyberSolid rounded-[16.8px] p-3.5 flex items-center gap-3 h-full">
@@ -409,7 +404,7 @@
                 <span class="w-2 h-2 rounded-full bg-emerald-500 live-dot"></span>
                 <span>بث مباشر سريع</span>
               </h3>
-              <span class="text-[10px] text-emerald-500 font-bold">ExoPlayer جاهز ⚡</span>
+              <span class="text-[10px] text-emerald-500 font-bold">تحديث تلقائي كل 6 ساعات ⚡</span>
             </div>
 
             <div id="popular-channels-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
@@ -541,7 +536,6 @@
         </div>
 
         <div class="py-4 space-y-4 flex-1">
-          <!-- قسم Xtream Codes والروابط -->
           <div class="space-y-1.5">
             <span class="text-[10px] font-bold text-[#D97706] dark:text-[#F59E0B] px-1">تفعيل السيرفرات السريعة</span>
             <div class="space-y-2">
@@ -621,7 +615,7 @@
       </div>
     </div>
 
-    <!-- ================= 5. نافذة الإشعارات والأخبار (تقرأ من news.json في GitHub) ================= -->
+    <!-- ================= 5. نافذة الإشعارات والأخبار ================= -->
     <div id="news-modal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-end sm:items-center justify-center p-3" onclick="if(event.target.id==='news-modal') closeNewsModal()">
       <div class="w-full max-w-md bg-white dark:bg-[#111116] border border-amber-500/40 rounded-3xl p-4 max-h-[80dvh] flex flex-col shadow-2xl">
         <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-white/10 shrink-0">
@@ -680,7 +674,7 @@
       </div>
     </div>
 
-    <!-- ================= 8. شاشة المشغل الاحتياطي (عند الفتح في المتصفح) ================= -->
+    <!-- ================= 8. شاشة المشغل الاحتياطي ================= -->
     <div id="player-screen" class="closed fixed inset-0 z-40 bg-black text-white flex flex-col overflow-hidden">
       <div class="shrink-0 safe-top bg-zinc-950/90 border-b border-white/10 px-4 pb-3 flex items-center justify-between">
         <button onclick="minimizePlayer()" class="ios-press flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 text-xs font-bold text-white">
@@ -720,6 +714,7 @@
 
   <script>
     const NEWS_JSON_URL = 'https://raw.githubusercontent.com/ademouezzane/cyber-tv/main/news.json';
+    const AUTO_CHANNELS_URL = 'https://raw.githubusercontent.com/ademouezzane/cyber-tv/main/auto_channels.m3u';
 
     const countries = [
       { id: 'dz', name: 'الجزائر', flag: '🇩🇿' },
@@ -834,7 +829,7 @@
     let seenNewsIds = JSON.parse(localStorage.getItem('cyber_v7_seen_news') || '[]');
     let settings = JSON.parse(localStorage.getItem('cyber_v7_settings') || '{"theme":"dark","defaultQuality":"auto","dataSaver":false}');
 
-    // ================= نظام الإشعارات والأخبار (جرس التطبيق + إشعار الهاتف) =================
+    // ================= نظام الإشعارات والأخبار =================
     async function loadAppNews() {
       try {
         const res = await fetch(`${NEWS_JSON_URL}?t=${Date.now()}`, { cache: 'no-store' });
@@ -849,7 +844,6 @@
             badge.innerText = unread.length;
             badge.classList.remove('hidden');
 
-            // إرسال أحدث خبر غير مقروء إلى شريط إشعارات الهاتف الحقيقية
             const latest = unread[0];
             if (window.CyberNative && typeof window.CyberNative.notifyPhone === 'function') {
               window.CyberNative.notifyPhone(latest.id, latest.title, latest.body);
@@ -864,7 +858,6 @@
 
     function openNewsModal() {
       document.getElementById('news-modal').classList.remove('hidden');
-      // تعليم كل الأخبار كمقروءة عند فتح الجرس
       newsItems.forEach(item => {
         if (!seenNewsIds.includes(item.id)) seenNewsIds.push(item.id);
       });
@@ -1185,6 +1178,7 @@
       const codes = ['dz', 'eg', 'sa', 'qa', 'ae', 'ma', 'tn', 'iq', 'jo', 'kw', 'lb', 'sy', 'ps', 'om', 'bh', 'ye', 'ly', 'sd'];
       try {
         const sources = [
+          { url: `${AUTO_CHANNELS_URL}?t=${Date.now()}`, code: 'all' },
           { url: 'https://iptv-org.github.io/iptv/languages/ara.m3u', code: 'all' },
           ...codes.map(c => ({ url: `https://iptv-org.github.io/iptv/countries/${c}.m3u`, code: c }))
         ];
